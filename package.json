@@ -1,0 +1,20 @@
+{
+  "name": "vb-info",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "astro": "^7.5.2"
+  }
+}

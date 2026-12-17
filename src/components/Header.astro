@@ -1,0 +1,18 @@
+---
+const liens = [
+  ['Offres', '/#offres'],
+  ['Méthode', '/#methode'],
+  ['Sécurité', '/#securite'],
+  ['Contact', '/#contact'],
+];
+---
+<header class="entete">
+  <div class="cadre entete__ligne">
+    <a class="logo" href="/">VB Info</a>
+    <nav aria-label="Principal">
+      <ul>
+        {liens.map(([texte, lien]) => <li><a href={lien}>{texte}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>

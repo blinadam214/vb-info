@@ -1,0 +1,13 @@
+:root {
+  --lin: #efe8d8;
+  --lin-fonce: #e3d9c2;
+  --vert: #1f3a2d;
+  --vert-clair: #35604b;
+  --ocre: #c8892b;
+  --encre: #16221b;
+  --nuit: #101c15;
+  --police-titre: 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --police-texte: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --largeur: 72rem;
+  --marge: clamp(1.25rem, 4vw, 3rem);
+}

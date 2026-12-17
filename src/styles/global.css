@@ -1,0 +1,72 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--lin); color: var(--encre); font: 1.125rem/1.65 var(--police-texte); }
+h1, h2, h3 { font-family: var(--police-titre); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 1rem; }
+h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+p { margin: 0 0 1rem; max-width: 40rem; }
+a { text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--ocre); outline-offset: 3px; }
+
+.cadre { width: min(100% - 2 * var(--marge), var(--largeur)); margin-inline: auto; }
+.saut { position: absolute; left: -999px; }
+.saut:focus { left: 1rem; top: 1rem; z-index: 10; padding: 0.5rem 1rem; background: var(--lin); }
+
+/* Entête et haut de page */
+.entete, .hero { background: var(--vert); color: var(--lin); }
+.entete__ligne { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
+.logo { font: 800 1.5rem var(--police-titre); letter-spacing: -0.03em; text-decoration: none; }
+.entete ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; padding: 0; list-style: none; font: 500 1.05rem var(--police-titre); }
+.entete nav a { text-decoration: none; }
+.entete nav a:hover { text-decoration: underline; }
+.hero { padding-top: clamp(2rem, 7vw, 5rem); }
+.hero .lieu { font: 500 1.05rem var(--police-titre); margin: 0; }
+.hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); max-width: 16ch; margin-block: 1rem 1.5rem; }
+.hero .chapeau { max-width: 34rem; font-size: 1.3rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2rem; padding-bottom: clamp(3rem, 8vw, 6rem); }
+.bouton { display: inline-block; padding: 0.9rem 1.5rem; background: var(--ocre); color: var(--nuit); font: 700 1.125rem var(--police-titre); text-decoration: none; border-radius: 2px; }
+.bouton:hover { background: #d99a3d; }
+.haie { display: block; width: 100%; height: clamp(60px, 9vw, 120px); margin-bottom: -1px; }
+.haie path { fill: var(--lin); }
+
+/* Sections */
+.bloc { padding-block: clamp(3.5rem, 9vw, 7rem); }
+.bloc--fonce { background: var(--lin-fonce); }
+.bloc--vert { background: var(--vert); color: var(--lin); }
+.bloc--ocre { background: var(--ocre); color: var(--nuit); }
+.bloc--ocre :focus-visible { outline-color: var(--nuit); }
+.rubrique { display: grid; gap: 2rem 4rem; }
+@media (min-width: 56rem) { .rubrique { grid-template-columns: 5fr 7fr; } }
+
+.lignes { margin: 0; }
+.ligne { display: grid; gap: 0.25rem 2rem; padding-block: 1.5rem; border-top: 2px solid var(--vert); }
+@media (min-width: 40rem) { .ligne { grid-template-columns: 11rem 1fr; } }
+.ligne dt { font: 700 1.5rem var(--police-titre); }
+.ligne dd { margin: 0; }
+.a-remplacer { background: var(--lin-fonce); padding: 0 0.25rem; }
+
+.etapes { counter-reset: etape; list-style: none; margin: 0; padding: 0; }
+.etapes li { counter-increment: etape; display: grid; gap: 0.5rem 2rem; padding-block: 1.5rem; border-top: 2px solid var(--vert); }
+@media (min-width: 48rem) { .etapes li { grid-template-columns: 4rem 1.2fr 1fr; } }
+.etapes li::before { content: counter(etape); font: 800 2.5rem/1 var(--police-titre); color: var(--vert-clair); }
+.etapes h3 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+.etapes p { margin: 0; }
+.part { font-size: 1rem; }
+.part strong { font-family: var(--police-titre); }
+
+.verifs { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+.verifs li { position: relative; padding-left: 2rem; }
+.verifs li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.9rem; height: 0.5rem; border-left: 3px solid var(--ocre); border-bottom: 3px solid var(--ocre); transform: rotate(-45deg); }
+.bloc--vert a { color: var(--lin); }
+
+details { border-top: 2px solid var(--vert); padding-block: 1.1rem; }
+details:last-of-type { border-bottom: 2px solid var(--vert); }
+summary { cursor: pointer; font: 700 1.25rem var(--police-titre); }
+details p { margin: 0.75rem 0 0; }
+
+.contact-lien { display: block; width: fit-content; margin-bottom: 0.75rem; border-bottom: 3px solid var(--nuit); color: var(--nuit); font: 800 clamp(1.6rem, 5vw, 3rem)/1.2 var(--police-titre); text-decoration: none; }
+
+.pied { background: var(--nuit); color: var(--lin); padding-block: 2rem; font-size: 1rem; }
+.pied .cadre { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; }
+.pied p { margin: 0; max-width: none; }
