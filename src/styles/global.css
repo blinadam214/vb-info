@@ -607,6 +607,8 @@ details p {
   padding-bottom: 0.1rem;
 }
 
-.pied a:hover {
+.pied .a-remplacer {
+  color: var(--lin);
+  background: rgba(231, 190, 123, 0.2);
   border-bottom-color: var(--ocre);
 }
