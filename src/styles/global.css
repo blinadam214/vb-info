@@ -70,3 +70,18 @@ details p { margin: 0.75rem 0 0; }
 .pied { background: var(--nuit); color: var(--lin); padding-block: 2rem; font-size: 1rem; }
 .pied .cadre { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; }
 .pied p { margin: 0; max-width: none; }
+
+/* Tarifs */
+.sous-titre { font-size: 1.6rem; margin-top: 3.5rem; }
+.tableau { overflow-x: auto; }
+.tarifs { width: 100%; min-width: 34rem; border-collapse: collapse; }
+.tarifs th, .tarifs td { text-align: left; vertical-align: top; padding: 0.9rem 1rem 0.9rem 0; border-top: 2px solid var(--vert); }
+.tarifs thead th { border-top: 0; font: 700 0.95rem var(--police-titre); color: var(--vert-clair); }
+.tarifs tbody th { font: 700 1.25rem var(--police-titre); }
+.tarifs .prix { font: 800 1.5rem var(--police-titre); }
+.tarifs .normal { color: var(--vert-clair); text-decoration: line-through; }
+.note { margin-top: 1rem; font-size: 1rem; }
+.lancement { margin-top: 2rem; padding: 1.25rem 1.5rem; background: var(--lin-fonce); border-left: 6px solid var(--ocre); }
+.lancement h3 { font-size: 1.3rem; }
+.lancement ul { margin: 0; padding-left: 1.2rem; }
+.lancement li + li { margin-top: 0.5rem; }

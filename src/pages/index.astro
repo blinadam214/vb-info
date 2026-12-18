@@ -29,26 +29,62 @@ import Base from '../layouts/Base.astro';
       <dl class="lignes">
         <div class="ligne">
           <dt>Je crée</dt>
-          <dd>
-            Un site de 1 à 10 pages, lisible sur téléphone, avec des textes écrits avec vous.
-            À partir de <span class="a-remplacer">[PRIX À REMPLACER]</span> €, en <span class="a-remplacer">[DÉLAI À REMPLACER]</span> semaines.
-          </dd>
+          <dd>Un site de 1 à 5 pages, lisible sur téléphone, avec une protection de sécurité dès la conception.</dd>
         </div>
         <div class="ligne">
           <dt>J’héberge</dt>
-          <dd>
-            Votre site est en ligne jour et nuit, sur une infrastructure professionnelle, à votre nom de domaine.
-            <span class="a-remplacer">[PRIX MENSUEL À REMPLACER]</span> €/mois, hébergement et maintenance compris.
-          </dd>
+          <dd>Votre site est en ligne jour et nuit, sur une infrastructure professionnelle, à votre nom de domaine. Le renouvellement du domaine est compris.</dd>
         </div>
         <div class="ligne">
           <dt>Je surveille</dt>
-          <dd>
-            Mises à jour, sauvegardes, correction des pannes, petites modifications de textes ou de photos.
-            Vous ne touchez à rien de technique.
-          </dd>
+          <dd>Mises à jour, sauvegardes, correction des pannes et une petite modification de texte ou de photo par mois. Vous ne touchez à rien de technique.</dd>
         </div>
       </dl>
+
+      <h3 class="sous-titre" id="tarifs">Tarifs</h3>
+      <div class="tableau">
+        <table class="tarifs">
+          <thead>
+            <tr>
+              <th scope="col">Offre</th>
+              <th scope="col">Tarif de lancement</th>
+              <th scope="col">Prix normal</th>
+              <th scope="col">Délai</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Site d’une page</th>
+              <td class="prix">350&nbsp;€</td>
+              <td class="normal">790&nbsp;€</td>
+              <td>2 semaines</td>
+            </tr>
+            <tr>
+              <th scope="row">Site jusqu’à 5 pages</th>
+              <td class="prix">690&nbsp;€</td>
+              <td class="normal">1&nbsp;490&nbsp;€</td>
+              <td>3 à 4 semaines</td>
+            </tr>
+            <tr>
+              <th scope="row">Hébergement, maintenance et sécurité</th>
+              <td class="prix" colspan="2">35&nbsp;€ par mois, dès la mise en ligne</td>
+              <td>Sans attendre</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Prix en euros. Délais comptés à partir de la réception de vos textes et photos. <span class="a-remplacer">[MENTION TVA À REMPLACER]</span></p>
+
+      <!-- Offre à retirer du site dès que les 5 premiers clients sont signés. -->
+      <div class="lancement">
+        <h3>Offre de lancement : les 5 premiers clients</h3>
+        <ul>
+          <li>Vous fournissez vos textes et vos photos. Je peux les rédiger avec vous, en option.</li>
+          <li>Un aller-retour de corrections est inclus, les suivants sont facturés à l’heure.</li>
+          <li>En échange : un avis publié et l’autorisation de montrer votre site.</li>
+          <li>Abonnement de 12 mois, puis résiliable avec un mois de préavis.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -104,7 +140,7 @@ import Base from '../layouts/Base.astro';
       <h2>Les questions qu’on me pose</h2>
       <details>
         <summary>Combien ça coûte ?</summary>
-        <p>Le prix de départ est indiqué plus haut. Le devis écrit donne le prix exact avant que vous ne vous engagiez.</p>
+        <p>Les tarifs sont dans le tableau plus haut. Le devis écrit confirme le prix exact avant que vous ne vous engagiez.</p>
       </details>
       <details>
         <summary>À qui appartient le site ?</summary>
@@ -112,7 +148,7 @@ import Base from '../layouts/Base.astro';
       </details>
       <details>
         <summary>Dois-je fournir les textes et les photos ?</summary>
-        <p>Pas obligatoirement : j’écris les textes avec vous. Pour les photos, les vôtres valent mieux que des images de banque, même prises au téléphone.</p>
+        <p>Oui, vous me les fournissez. Je peux rédiger les textes avec vous, en option. Pour les photos, les vôtres valent mieux que des images de banque, même prises au téléphone.</p>
       </details>
       <details>
         <summary>Et si le site tombe en panne ?</summary>
