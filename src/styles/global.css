@@ -16,7 +16,8 @@ body {
   margin: 0;
   background: var(--lin);
   color: var(--encre);
-  font: 1.125rem/1.68 var(--police-texte);
+  font: 1.0625rem/1.7 var(--police-texte);
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -24,13 +25,14 @@ h1,
 h2,
 h3 {
   font-family: var(--police-titre);
-  line-height: 1.06;
+  line-height: 1.05;
   letter-spacing: -0.025em;
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
   margin: 0 0 1rem;
 }
 
 h2 {
-  font-size: clamp(1.95rem, 3.8vw, 2.9rem);
+  font-size: clamp(1.95rem, 3.8vw, 2.95rem);
 }
 
 p {
@@ -66,41 +68,45 @@ a {
   background: var(--papier);
   color: var(--encre);
   border: 2px solid var(--vert);
-  font: 700 0.95rem var(--police-titre);
+  font: 700 0.95rem var(--police-texte);
   text-decoration: none;
 }
 
-/* En-tête */
-.entete {
+/* En-tête et haut de page */
+.entete,
+.hero {
   background: var(--vert);
   color: var(--lin);
+}
+
+.entete {
   border-bottom: 1px solid var(--trait-clair);
 }
 
 .entete__ligne {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem 2rem;
+  gap: 0.75rem 2rem;
   align-items: center;
   justify-content: space-between;
-  padding-block: 1.15rem;
+  padding-block: 1.2rem;
 }
 
 .logo {
   color: var(--lin);
-  font: 800 1.4rem/1 var(--police-titre);
-  letter-spacing: -0.03em;
+  font: 700 1.45rem/1 var(--police-titre);
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
-.entete nav ul {
+.entete ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.5rem;
+  gap: 0.35rem 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  font: 600 1rem/1.3 var(--police-titre);
+  font: 600 0.98rem/1.3 var(--police-texte);
 }
 
 .entete nav a {
@@ -112,14 +118,11 @@ a {
 
 .entete nav a:hover,
 .entete nav a:focus-visible {
-  border-bottom-color: var(--ambre-vif);
+  border-bottom-color: var(--ocre);
 }
 
-/* Hero asymétrique */
 .hero {
-  background: var(--vert);
-  color: var(--lin);
-  padding-top: clamp(2.5rem, 6vw, 4.75rem);
+  padding-top: clamp(2.5rem, 6.5vw, 5rem);
 }
 
 .hero__grille {
@@ -135,21 +138,21 @@ a {
   }
 }
 
-.hero__lieu {
-  margin: 0 0 1rem;
-  color: rgba(239, 232, 216, 0.82);
-  font: 600 0.98rem/1.4 var(--police-titre);
+.hero .lieu {
+  font: 600 0.95rem/1.4 var(--police-texte);
+  color: rgba(239, 232, 216, 0.84);
+  margin: 0 0 0.9rem;
 }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 6.2vw, 4.65rem);
+  font-size: clamp(2.55rem, 6.4vw, 4.85rem);
   max-width: 14ch;
-  margin-bottom: 1.35rem;
+  margin-block: 0 1.35rem;
 }
 
-.hero__chapeau {
+.hero .chapeau {
   max-width: 34rem;
-  font-size: clamp(1.12rem, 1.6vw, 1.3rem);
+  font-size: clamp(1.1rem, 1.55vw, 1.25rem);
   color: rgba(239, 232, 216, 0.92);
 }
 
@@ -157,16 +160,16 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 1.75rem;
+  gap: 1rem 1.85rem;
   margin-top: 2rem;
 }
 
 .bouton {
   display: inline-block;
   padding: 0.9rem 1.55rem;
-  background: var(--ambre-vif);
+  background: var(--ocre);
   color: var(--nuit);
-  font: 700 1.05rem/1 var(--police-titre);
+  font: 700 1rem/1 var(--police-texte);
   text-decoration: none;
   border-radius: 2px;
 }
@@ -177,7 +180,7 @@ a {
 
 .lien-secondaire {
   color: var(--lin);
-  font: 600 1.02rem/1.3 var(--police-titre);
+  font: 600 0.98rem/1.3 var(--police-texte);
   text-decoration: none;
   border-bottom: 1px solid rgba(239, 232, 216, 0.55);
   padding-bottom: 0.15rem;
@@ -189,33 +192,33 @@ a {
 
 .hero__fiche {
   margin: 0;
-  padding: 1.5rem 1.6rem;
-  background: rgba(16, 28, 21, 0.52);
-  border-left: 4px solid var(--ambre-vif);
+  padding: 1.45rem 1.6rem;
+  background: rgba(16, 28, 21, 0.5);
+  border-left: 4px solid var(--ocre);
 }
 
 .hero__fiche-titre {
-  margin: 0 0 0.9rem;
-  font: 700 1.05rem/1.3 var(--police-titre);
+  margin: 0 0 0.85rem;
+  font: 700 1.15rem/1.2 var(--police-titre);
   color: var(--lin);
 }
 
 .hero__fiche dl {
   margin: 0;
   display: grid;
-  gap: 0.8rem;
+  gap: 0.75rem;
 }
 
 .hero__fiche dt {
-  font: 700 0.92rem/1.2 var(--police-titre);
-  color: #e6be7a;
+  font: 700 0.85rem/1.2 var(--police-texte);
+  color: #e7be7b;
 }
 
 .hero__fiche dd {
   margin: 0.2rem 0 0;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.45;
-  color: rgba(239, 232, 216, 0.9);
+  color: rgba(239, 232, 216, 0.92);
 }
 
 .lisiere {
@@ -231,7 +234,7 @@ a {
 
 /* Sections */
 .bloc {
-  padding-block: clamp(3.75rem, 8vw, 6.75rem);
+  padding-block: clamp(3.75rem, 8.5vw, 6.75rem);
 }
 
 .bloc--papier {
@@ -257,12 +260,11 @@ a {
   outline-color: var(--vert);
 }
 
-/* Ce que je fais */
 .intro-section {
   display: grid;
   gap: 1rem 3rem;
   align-items: baseline;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
 }
 
 @media (min-width: 54rem) {
@@ -276,13 +278,25 @@ a {
   color: var(--encre-douce);
 }
 
+.rubrique {
+  display: grid;
+  gap: 2rem 4rem;
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .rubrique {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
 .lignes {
   margin: 0;
 }
 
 .ligne {
   display: grid;
-  gap: 0.35rem 2.5rem;
+  gap: 0.3rem 2.25rem;
   padding-block: 1.45rem;
   border-top: 1.5px solid var(--vert);
 }
@@ -291,15 +305,15 @@ a {
   border-bottom: 1.5px solid var(--vert);
 }
 
-@media (min-width: 44rem) {
+@media (min-width: 42rem) {
   .ligne {
-    grid-template-columns: 12rem 1fr;
+    grid-template-columns: 11.5rem 1fr;
     align-items: baseline;
   }
 }
 
 .ligne dt {
-  font: 700 1.35rem/1.2 var(--police-titre);
+  font: 700 1.35rem/1.15 var(--police-titre);
   color: var(--vert);
 }
 
@@ -314,9 +328,9 @@ a {
   border-bottom: 1.5px solid var(--ambre);
 }
 
-/* Tarifs + offre de lancement en grille éditoriale */
+/* Tarifs */
 .tarifs-bloc {
-  margin-top: clamp(3rem, 6vw, 4.5rem);
+  margin-top: clamp(3rem, 6vw, 4.25rem);
   display: grid;
   gap: 2rem 3rem;
   align-items: start;
@@ -329,7 +343,7 @@ a {
 }
 
 .sous-titre {
-  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
   margin: 0 0 1.1rem;
 }
 
@@ -356,25 +370,25 @@ a {
 
 .tarifs thead th {
   border-top: 0;
-  font: 700 0.92rem/1.2 var(--police-titre);
+  font: 700 0.9rem/1.2 var(--police-texte);
   color: var(--encre-douce);
   padding-block: 0.8rem;
 }
 
 .tarifs tbody th {
-  font: 700 1.15rem/1.3 var(--police-titre);
+  font: 700 1.15rem/1.25 var(--police-titre);
   color: var(--encre);
   max-width: 15rem;
 }
 
 .tarifs .prix {
-  font: 800 1.45rem/1.1 var(--police-titre);
+  font: 800 1.4rem/1.1 var(--police-texte);
   color: var(--vert);
   white-space: nowrap;
 }
 
 .tarifs .prix--mensuel {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   white-space: normal;
 }
 
@@ -386,30 +400,30 @@ a {
 
 .note {
   margin: 1rem 0 0;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   color: var(--encre-douce);
 }
 
 .lancement {
-  padding: 1.5rem 1.65rem;
+  padding: 1.45rem 1.6rem;
   background: var(--papier);
   border: 1px solid var(--trait);
   border-top: 5px solid var(--ambre);
 }
 
 .lancement h3 {
-  font-size: 1.28rem;
-  margin-bottom: 0.9rem;
+  font-size: 1.32rem;
+  margin-bottom: 0.85rem;
 }
 
 .lancement ul {
   margin: 0;
   padding-left: 1.15rem;
-  color: var(--encre);
+  font-size: 0.98rem;
 }
 
 .lancement li + li {
-  margin-top: 0.65rem;
+  margin-top: 0.6rem;
 }
 
 /* Méthode */
@@ -441,14 +455,14 @@ a {
 
 .etapes li::before {
   content: '0' counter(etape);
-  font: 800 1.45rem/1 var(--police-titre);
+  font: 700 1.55rem/1 var(--police-titre);
   color: var(--vert-clair);
   font-variant-numeric: tabular-nums;
 }
 
 .etapes h3 {
-  font-size: 1.32rem;
-  margin-bottom: 0.3rem;
+  font-size: 1.35rem;
+  margin-bottom: 0.25rem;
 }
 
 .etapes p {
@@ -456,7 +470,7 @@ a {
 }
 
 .part {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: var(--encre-douce);
   padding-left: 1rem;
   border-left: 2px solid var(--ambre);
@@ -464,24 +478,11 @@ a {
 
 .part strong {
   color: var(--encre);
-  font-family: var(--police-titre);
 }
 
 /* Sécurité */
-.rubrique {
-  display: grid;
-  gap: 2.25rem 4rem;
-  align-items: start;
-}
-
-@media (min-width: 58rem) {
-  .rubrique {
-    grid-template-columns: 5fr 7fr;
-  }
-}
-
 .rubrique__note {
-  color: rgba(239, 232, 216, 0.86);
+  color: rgba(239, 232, 216, 0.88);
 }
 
 .verifs {
@@ -489,7 +490,7 @@ a {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 1.1rem;
+  gap: 1.05rem;
 }
 
 .verifs li {
@@ -501,17 +502,17 @@ a {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.55em;
+  top: 0.58em;
   width: 0.8rem;
   height: 0.45rem;
-  border-left: 2.5px solid var(--ambre-vif);
-  border-bottom: 2.5px solid var(--ambre-vif);
+  border-left: 2.5px solid var(--ocre);
+  border-bottom: 2.5px solid var(--ocre);
   transform: rotate(-45deg);
 }
 
 .bloc--vert a {
   color: var(--lin);
-  text-decoration-color: var(--ambre-vif);
+  text-decoration-color: var(--ocre);
 }
 
 /* FAQ */
@@ -530,16 +531,16 @@ details:last-of-type {
 
 summary {
   cursor: pointer;
-  font: 700 1.2rem/1.35 var(--police-titre);
+  font: 700 1.22rem/1.3 var(--police-titre);
   color: var(--encre);
 }
 
 details p {
-  margin: 0.8rem 0 0;
+  margin: 0.75rem 0 0;
   color: var(--encre-douce);
 }
 
-/* Contact calme */
+/* Contact */
 .contact__grille {
   display: grid;
   gap: 1.5rem 3rem;
@@ -562,7 +563,7 @@ details p {
   width: fit-content;
   border-bottom: 2.5px solid var(--vert);
   color: var(--vert);
-  font: 800 clamp(1.35rem, 3.6vw, 2.25rem)/1.2 var(--police-titre);
+  font: 700 clamp(1.35rem, 3.4vw, 2.2rem)/1.2 var(--police-titre);
   text-decoration: none;
   padding-bottom: 0.1rem;
 }
@@ -582,13 +583,13 @@ details p {
   background: var(--nuit);
   color: var(--lin);
   padding-block: 2rem;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
 }
 
 .pied .cadre {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem 2rem;
+  gap: 0.5rem 2rem;
   align-items: center;
   justify-content: space-between;
 }
@@ -596,7 +597,7 @@ details p {
 .pied p {
   margin: 0;
   max-width: none;
-  color: rgba(239, 232, 216, 0.86);
+  color: rgba(239, 232, 216, 0.88);
 }
 
 .pied a {
@@ -607,5 +608,5 @@ details p {
 }
 
 .pied a:hover {
-  border-bottom-color: var(--ambre-vif);
+  border-bottom-color: var(--ocre);
 }
