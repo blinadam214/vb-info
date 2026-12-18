@@ -3,37 +3,64 @@ import Base from '../layouts/Base.astro';
 ---
 <Base
   titre="VB Info : sites web pour artisans, commerces et PME de Villers-Bocage"
-  description="Je crée, j’héberge et je surveille le site web des artisans, commerçants et PME autour de Villers-Bocage. Un seul interlocuteur, un site protégé dès sa conception."
+  description="Nous créons, hébergeons et surveillons le site web des artisans, commerçants et PME autour de Villers-Bocage. Un interlocuteur local, un site protégé dès sa conception."
 >
   <section class="hero">
-    <div class="cadre">
-      <p class="lieu">Villers-Bocage et alentours, je viens chez vous si besoin.</p>
-      <h1>Votre site web, fait près de chez vous.</h1>
-      <p class="chapeau">
-        Artisan, commerçant ou PME : je crée votre site, je l’héberge et je m’en occupe ensuite.
-        Un seul interlocuteur, qui répond au téléphone.
-      </p>
-      <div class="actions">
-        <a class="bouton" href="#contact">Demander un devis</a>
-        <a href="#methode">Voir comment ça se passe</a>
+    <div class="cadre hero__grille">
+      <div>
+        <p class="hero__lieu">Villers-Bocage et alentours, déplacement sur place si besoin.</p>
+        <h1>Votre site web, fait près de chez vous.</h1>
+        <p class="hero__chapeau">
+          Artisan, commerçant ou PME&nbsp;: je conçois votre site, nous l’hébergeons et je m’en occupe ensuite.
+          Un interlocuteur local, joignable au téléphone.
+        </p>
+        <div class="actions">
+          <a class="bouton" href="#contact">Demander un devis</a>
+          <a class="lien-secondaire" href="#methode">Voir comment ça se passe</a>
+        </div>
       </div>
+
+      <aside class="hero__fiche" aria-label="Repères du service">
+        <h2 class="hero__fiche-titre">En pratique</h2>
+        <dl>
+          <div>
+            <dt>Format</dt>
+            <dd>1 à 5 pages statiques, rapides sur mobile.</dd>
+          </div>
+          <div>
+            <dt>Sécurité</dt>
+            <dd>Sans WordPress ni plugin, en-têtes durcis dès le départ.</dd>
+          </div>
+          <div>
+            <dt>Suivi</dt>
+            <dd>35&nbsp;€/mois dès la mise en ligne, domaine inclus.</dd>
+          </div>
+        </dl>
+      </aside>
     </div>
-    <svg class="haie" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d="M0 120V84a45 28 0 0 1 90 0a35 22 0 0 1 70 0a55 34 0 0 1 110 0a30 20 0 0 1 60 0a50 30 0 0 1 100 0a40 26 0 0 1 80 0a60 36 0 0 1 120 0a35 24 0 0 1 70 0a45 28 0 0 1 90 0a50 32 0 0 1 100 0a30 18 0 0 1 60 0a55 34 0 0 1 110 0a40 24 0 0 1 80 0a45 30 0 0 1 90 0a35 22 0 0 1 70 0a50 28 0 0 1 100 0a20 14 0 0 1 40 0V120z" />
+
+    <svg class="lisiere" viewBox="0 0 1440 68" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 68V34l180-12 240 18 270-24 290 22 260-16 200 14v32H0z" />
     </svg>
   </section>
 
   <section class="bloc" id="offres">
     <div class="cadre">
-      <h2>Ce que je fais pour vous</h2>
+      <div class="intro-section">
+        <h2>Ce que nous faisons pour vous</h2>
+        <p>
+          Un cadre clair du premier échange jusqu’à la vie courante du site, sans jargon technique ni tableau de bord à gérer.
+        </p>
+      </div>
+
       <dl class="lignes">
         <div class="ligne">
           <dt>Je crée</dt>
           <dd>Un site de 1 à 5 pages, lisible sur téléphone, avec une protection de sécurité dès la conception.</dd>
         </div>
         <div class="ligne">
-          <dt>J’héberge</dt>
-          <dd>Votre site est en ligne jour et nuit, sur une infrastructure professionnelle, à votre nom de domaine. Le renouvellement du domaine est compris.</dd>
+          <dt>Nous hébergeons</dt>
+          <dd>Votre site reste en ligne jour et nuit, sur une infrastructure professionnelle, à votre nom de domaine. Le renouvellement du domaine est compris.</dd>
         </div>
         <div class="ligne">
           <dt>Je surveille</dt>
@@ -41,49 +68,56 @@ import Base from '../layouts/Base.astro';
         </div>
       </dl>
 
-      <h3 class="sous-titre" id="tarifs">Tarifs</h3>
-      <div class="tableau">
-        <table class="tarifs">
-          <thead>
-            <tr>
-              <th scope="col">Offre</th>
-              <th scope="col">Tarif de lancement</th>
-              <th scope="col">Prix normal</th>
-              <th scope="col">Délai</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Site d’une page</th>
-              <td class="prix">350&nbsp;€</td>
-              <td class="normal">790&nbsp;€</td>
-              <td>2 semaines</td>
-            </tr>
-            <tr>
-              <th scope="row">Site jusqu’à 5 pages</th>
-              <td class="prix">690&nbsp;€</td>
-              <td class="normal">1&nbsp;490&nbsp;€</td>
-              <td>3 à 4 semaines</td>
-            </tr>
-            <tr>
-              <th scope="row">Hébergement, maintenance et sécurité</th>
-              <td class="prix" colspan="2">35&nbsp;€ par mois, dès la mise en ligne</td>
-              <td>Sans attendre</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">Prix en euros. Délais comptés à partir de la réception de vos textes et photos. <span class="a-remplacer">[MENTION TVA À REMPLACER]</span></p>
+      <div class="tarifs-bloc" id="tarifs">
+        <div>
+          <h3 class="sous-titre">Tarifs</h3>
+          <div class="tableau">
+            <table class="tarifs">
+              <thead>
+                <tr>
+                  <th scope="col">Offre</th>
+                  <th scope="col">Tarif de lancement</th>
+                  <th scope="col">Prix normal</th>
+                  <th scope="col">Délai</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Site d’une page</th>
+                  <td class="prix">350&nbsp;€</td>
+                  <td class="normal">790&nbsp;€</td>
+                  <td>2 semaines</td>
+                </tr>
+                <tr>
+                  <th scope="row">Site jusqu’à 5 pages</th>
+                  <td class="prix">690&nbsp;€</td>
+                  <td class="normal">1&nbsp;490&nbsp;€</td>
+                  <td>3 à 4 semaines</td>
+                </tr>
+                <tr>
+                  <th scope="row">Hébergement, maintenance et sécurité</th>
+                  <td class="prix prix--mensuel" colspan="2">35&nbsp;€ par mois, dès la mise en ligne</td>
+                  <td>Sans attendre</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            Prix en euros. Délais comptés à partir de la réception de vos textes et photos.
+            <span class="a-remplacer">[MENTION TVA À REMPLACER]</span>
+          </p>
+        </div>
 
-      <!-- Offre à retirer du site dès que les 5 premiers clients sont signés. -->
-      <div class="lancement">
-        <h3>Offre de lancement : les 5 premiers clients</h3>
-        <ul>
-          <li>Vous fournissez vos textes et vos photos. Je peux les rédiger avec vous, en option.</li>
-          <li>Un aller-retour de corrections est inclus, les suivants sont facturés à l’heure.</li>
-          <li>En échange : un avis publié et l’autorisation de montrer votre site.</li>
-          <li>Abonnement de 12 mois, puis résiliable avec un mois de préavis.</li>
-        </ul>
+        <!-- Offre à retirer du site dès que les 5 premiers clients sont signés. -->
+        <aside class="lancement" aria-label="Conditions de l’offre de lancement">
+          <h3>Offre de lancement&nbsp;: les 5 premiers clients</h3>
+          <ul>
+            <li>Vous fournissez vos textes et vos photos. Je peux les rédiger avec vous, en option.</li>
+            <li>Un aller-retour de corrections est inclus, les suivants sont facturés à l’heure.</li>
+            <li>En échange&nbsp;: un avis publié et l’autorisation de montrer votre site.</li>
+            <li>Abonnement de 12 mois, puis résiliable avec un mois de préavis.</li>
+          </ul>
+        </aside>
       </div>
     </div>
   </section>
@@ -93,23 +127,38 @@ import Base from '../layouts/Base.astro';
       <h2>Comment ça se passe</h2>
       <ol class="etapes">
         <li>
-          <div><h3>On se parle</h3><p>Au téléphone ou chez vous. Vous m’expliquez votre activité et ce que vous attendez du site.</p></div>
+          <div>
+            <h3>On se parle</h3>
+            <p>Au téléphone ou chez vous. Vous m’expliquez votre activité et ce que vous attendez du site.</p>
+          </div>
           <p class="part"><strong>Votre part.</strong> Me dire qui sont vos clients et ce qu’ils vous demandent le plus.</p>
         </li>
         <li>
-          <div><h3>Vous recevez un devis écrit</h3><p>Ce qui est compris, ce qui ne l’est pas, le prix final. Pas de surprise.</p></div>
+          <div>
+            <h3>Vous recevez un devis écrit</h3>
+            <p>Ce qui est compris, ce qui ne l’est pas, le prix final. Pas de surprise.</p>
+          </div>
           <p class="part"><strong>Votre part.</strong> Valider, ou me dire ce qui vous gêne.</p>
         </li>
         <li>
-          <div><h3>Vous voyez le site avant qu’il soit construit</h3><p>Une maquette avec les vrais textes. On corrige ensemble.</p></div>
+          <div>
+            <h3>Vous voyez le site avant qu’il soit construit</h3>
+            <p>Une maquette avec les vrais textes. On corrige ensemble.</p>
+          </div>
           <p class="part"><strong>Votre part.</strong> Relire et me renvoyer vos remarques.</p>
         </li>
         <li>
-          <div><h3>Je construis et je teste</h3><p>Sur téléphone, tablette et ordinateur, avec les vérifications de sécurité.</p></div>
+          <div>
+            <h3>Je construis et je teste</h3>
+            <p>Sur téléphone, tablette et ordinateur, avec les vérifications de sécurité.</p>
+          </div>
           <p class="part"><strong>Votre part.</strong> Rien. C’est mon travail.</p>
         </li>
         <li>
-          <div><h3>Mise en ligne</h3><p>Le site est publié, je vous montre comment demander une modification.</p></div>
+          <div>
+            <h3>Mise en ligne</h3>
+            <p>Le site est publié, nous faisons le point pour demander une modification.</p>
+          </div>
           <p class="part"><strong>Votre part.</strong> Me prévenir quand quelque chose change dans votre activité.</p>
         </li>
       </ol>
@@ -120,13 +169,13 @@ import Base from '../layouts/Base.astro';
     <div class="cadre rubrique">
       <div>
         <h2>Un site simple est difficile à pirater</h2>
-        <p>
+        <p class="rubrique__note">
           Je suis formé à la cybersécurité (licence Sécurité des réseaux et cybersécurité).
-          Je m’en sers pour que votre site n’offre aucune porte d’entrée inutile.
+          Nous nous en servons pour que votre site n’offre aucune porte d’entrée inutile.
         </p>
       </div>
       <ul class="verifs">
-        <li>Pas de WordPress ni de plugins : ce sont les premières cibles des pirates.</li>
+        <li>Pas de WordPress ni de plugins&nbsp;: ce sont les premières cibles des pirates.</li>
         <li>Pas de mot de passe d’administration à voler, car il n’y a pas d’espace d’administration.</li>
         <li>Connexion chiffrée (https) et protections activées dans le navigateur de vos visiteurs.</li>
         <li>Sauvegarde du site à chaque modification, retour en arrière possible.</li>
@@ -135,34 +184,40 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <section class="bloc" id="questions">
-    <div class="cadre">
+  <section class="bloc bloc--papier" id="questions">
+    <div class="cadre faq-liste">
       <h2>Les questions qu’on me pose</h2>
       <details>
-        <summary>Combien ça coûte ?</summary>
+        <summary>Combien ça coûte&nbsp;?</summary>
         <p>Les tarifs sont dans le tableau plus haut. Le devis écrit confirme le prix exact avant que vous ne vous engagiez.</p>
       </details>
       <details>
-        <summary>À qui appartient le site ?</summary>
+        <summary>À qui appartient le site&nbsp;?</summary>
         <p>À vous. Le nom de domaine est enregistré à votre nom, et le site vous est remis. <span class="a-remplacer">[ENGAGEMENT À CONFIRMER]</span></p>
       </details>
       <details>
-        <summary>Dois-je fournir les textes et les photos ?</summary>
+        <summary>Dois-je fournir les textes et les photos&nbsp;?</summary>
         <p>Oui, vous me les fournissez. Je peux rédiger les textes avec vous, en option. Pour les photos, les vôtres valent mieux que des images de banque, même prises au téléphone.</p>
       </details>
       <details>
-        <summary>Et si le site tombe en panne ?</summary>
-        <p>Je suis prévenu et j’interviens. Délai d’intervention : <span class="a-remplacer">[À REMPLACER]</span>.</p>
+        <summary>Et si le site tombe en panne&nbsp;?</summary>
+        <p>Nous sommes prévenus et j’interviens. Délai d’intervention&nbsp;: <span class="a-remplacer">[À REMPLACER]</span>.</p>
       </details>
     </div>
   </section>
 
-  <section class="bloc bloc--ocre contact" id="contact">
-    <div class="cadre">
-      <h2>Parlons de votre projet</h2>
-      <a class="contact-lien" href="tel:+33000000000">[TÉLÉPHONE À REMPLACER]</a>
-      <a class="contact-lien" href="mailto:contact@vb-info.fr">contact@vb-info.fr</a>
-      <p>Je réponds sous <span class="a-remplacer">[24 h]</span>, du lundi au vendredi.</p>
+  <section class="bloc bloc--calme" id="contact">
+    <div class="cadre contact__grille">
+      <div>
+        <h2>Parlons de votre projet</h2>
+        <p class="contact__dispo">
+          Je réponds sous <span class="a-remplacer">[24 h]</span>, du lundi au vendredi.
+        </p>
+      </div>
+      <div class="contact__coords">
+        <a class="contact-lien" href="tel:+33000000000">[TÉLÉPHONE À REMPLACER]</a>
+        <a class="contact-lien" href="mailto:contact@vb-info.fr">contact@vb-info.fr</a>
+      </div>
     </div>
   </section>
 </Base>

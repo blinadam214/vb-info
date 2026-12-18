@@ -1,13 +1,18 @@
 :root {
   --lin: #efe8d8;
   --lin-fonce: #e3d9c2;
-  --vert: #1f3a2d;
-  --vert-clair: #35604b;
-  --ocre: #c8892b;
-  --encre: #16221b;
+  --papier: #f6f1e6;
+  --vert: #1d382b;
+  --vert-clair: #2c5240;
+  --ambre: #b57924;
+  --ambre-vif: #c8892b;
+  --encre: #15221a;
+  --encre-douce: #3d4d43;
   --nuit: #101c15;
+  --trait: rgba(29, 56, 43, 0.22);
+  --trait-clair: rgba(239, 232, 216, 0.24);
   --police-titre: 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
   --police-texte: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
-  --largeur: 72rem;
-  --marge: clamp(1.25rem, 4vw, 3rem);
+  --largeur: 74rem;
+  --marge: clamp(1.15rem, 4vw, 3rem);
 }
