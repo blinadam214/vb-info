@@ -11,8 +11,8 @@
   --nuit: #101c15;
   --trait: rgba(29, 56, 43, 0.22);
   --trait-clair: rgba(239, 232, 216, 0.24);
-  --police-titre: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
-  --police-texte: 'Plus Jakarta Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --police-titre: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --police-texte: 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
   --largeur: 72rem;
   --marge: clamp(1.25rem, 4vw, 3rem);
 }
