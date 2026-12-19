@@ -335,6 +335,11 @@ a {
   align-items: start;
 }
 
+/* Sans ça, la colonne s'élargit à la taille du tableau et la page déborde sur mobile. */
+.tarifs-bloc > * {
+  min-width: 0;
+}
+
 @media (min-width: 62rem) {
   .tarifs-bloc {
     grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 0.9fr);
@@ -622,3 +627,47 @@ img.photo { object-fit: cover; }
 .galerie figure { margin: 0; }
 .galerie .photo { border: 1px solid var(--trait); }
 .galerie figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(--encre-douce); }
+/* Bandeau d'identité (parcelles du bocage) */
+.bandeau {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+.bandeau__grille {
+  display: grid;
+  gap: 2rem 3rem;
+  align-items: end;
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  border-bottom: 1.5px solid var(--vert);
+}
+
+@media (min-width: 52rem) {
+  .bandeau__grille {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.bandeau__nom {
+  margin: 0;
+  font: 700 clamp(3.5rem, 10vw, 7.5rem)/0.92 var(--police-titre);
+  letter-spacing: -0.025em;
+  color: var(--encre);
+  max-width: none;
+}
+
+.bandeau__devise {
+  margin: 1rem 0 0 0.25rem;
+  font-size: 1rem;
+  color: var(--encre-douce);
+}
+
+.parcelles {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.parcelles__vert { fill: var(--vert); }
+.parcelles__vert-clair { fill: var(--vert-clair); }
+.parcelles__ocre { fill: var(--ocre); }
+.parcelles__ambre { fill: var(--ambre); }
+.parcelles__nuit { fill: var(--nuit); }

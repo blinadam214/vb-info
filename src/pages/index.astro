@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
+import Bandeau from '../components/Bandeau.astro';
 import { trouverPhoto, enDev } from '../lib/photos';
 
 const aPortrait = Boolean(trouverPhoto('portrait'));
@@ -55,6 +56,8 @@ const exemples = [
       <path d="M0 68V34l180-12 240 18 270-24 290 22 260-16 200 14v32H0z" />
     </svg>
   </section>
+
+  <Bandeau />
 
   <section class="bloc" id="offres">
     <div class="cadre">
