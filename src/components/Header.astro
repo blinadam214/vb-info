@@ -7,19 +7,31 @@ const liens = [
 ];
 ---
 <header class="entete">
+  <svg class="entete__parcelles" viewBox="0 0 1200 68" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+      <rect class="parcelles__vert-clair" x="1136" y="-2" width="64" height="32" />
+      <rect class="parcelles__ambre" x="1136" y="34" width="64" height="36" />
+      <polygon class="parcelles__vert" points="1014.0,-2.0 1132.0,-2.0 1132.0,64.4 1115.6,61.9 1094.3,64.7 1070.5,60.8 1048.4,65.1 1028.8,61.9 1014.0,64.0" />
+      <rect class="parcelles__ocre" x="938" y="-2" width="72" height="42" />
+      <rect class="parcelles__vert-clair" x="938" y="44" width="72" height="26" />
+      <polygon class="parcelles__nuit" points="878.0,-2.0 934.0,-2.0 934.0,64.4 926.2,61.9 916.1,64.7 904.8,60.8 894.3,65.1 885.0,61.9 878.0,64.0" />
+      <polygon class="parcelles__vert" points="734.0,-2.0 874.0,-2.0 874.0,21.8 854.6,19.9 829.3,22.0 801.1,19.1 774.8,22.3 751.5,19.9 734.0,21.5" />
+      <rect class="parcelles__vert-clair" x="734" y="30" width="140" height="40" />
+      <rect class="parcelles__ambre" x="670" y="-2" width="60" height="24" />
+      <polygon class="parcelles__vert" points="670.0,26.0 730.0,26.0 730.0,65.8 721.7,63.9 710.8,66.0 698.8,63.1 687.5,66.3 677.5,63.9 670.0,65.5" />
+      <rect class="parcelles__vert-clair" x="570" y="-2" width="96" height="72" />
+      <polygon class="parcelles__nuit" points="482.0,-2.0 566.0,-2.0 566.0,39.8 554.3,37.9 539.2,40.0 522.2,37.1 506.5,40.3 492.5,37.9 482.0,39.5" />
+      <rect class="parcelles__ocre" x="482" y="48" width="84" height="22" />
+      <polygon class="parcelles__vert" points="328.0,-2.0 478.0,-2.0 478.0,64.4 457.2,61.9 430.1,64.7 399.9,60.8 371.8,65.1 346.8,61.9 328.0,64.0" />
+      <rect class="parcelles__ocre" x="254" y="-2" width="70" height="32" />
+      <rect class="parcelles__nuit" x="254" y="34" width="70" height="36" />
+      <rect class="parcelles__vert-clair" x="140" y="-2" width="110" height="38" />
+      <polygon class="parcelles__vert" points="140.0,40.0 250.0,40.0 250.0,65.8 234.7,63.9 214.9,66.0 192.7,63.1 172.1,66.3 153.8,63.9 140.0,65.5" />
+      <rect class="parcelles__ambre" x="76" y="-2" width="60" height="72" />
+      <polygon class="parcelles__vert" points="-58.0,-2.0 72.0,-2.0 72.0,35.8 53.9,33.9 30.5,36.0 4.3,33.1 -20.1,36.3 -41.8,33.9 -58.0,35.5" />
+      <rect class="parcelles__vert-clair" x="-58" y="44" width="130" height="26" />
+  </svg>
   <div class="cadre entete__ligne">
-    <a class="logo" href="/">
-      <svg class="logo__parcelles" viewBox="0 0 44 30" aria-hidden="true" focusable="false">
-        <polygon class="parcelles__vert" points="0,0 20,0 20,15 16,14 11,15.5 6,14 0,15.2" />
-        <rect class="parcelles__ocre" x="23" y="0" width="10" height="10" />
-        <polygon class="parcelles__nuit" points="36,0 44,0 44,19 41,18 38,19.5 36,18.5" />
-        <rect class="parcelles__vert-clair" x="0" y="19" width="10" height="11" />
-        <rect class="parcelles__ambre" x="13" y="19" width="7" height="5" />
-        <rect class="parcelles__vert-clair" x="23" y="13" width="10" height="9" />
-        <rect class="parcelles__vert" x="23" y="25" width="21" height="5" />
-      </svg>
-      VB Info
-    </a>
+    <a class="logo" href="/">VB Info</a>
     <nav aria-label="Principal">
       <ul>
         {liens.map(([texte, lien]) => <li><a href={lien}>{texte}</a></li>)}
