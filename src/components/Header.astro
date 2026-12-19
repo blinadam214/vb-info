@@ -8,7 +8,18 @@ const liens = [
 ---
 <header class="entete">
   <div class="cadre entete__ligne">
-    <a class="logo" href="/">VB Info</a>
+    <a class="logo" href="/">
+      <svg class="logo__parcelles" viewBox="0 0 44 30" aria-hidden="true" focusable="false">
+        <polygon class="parcelles__vert" points="0,0 20,0 20,15 16,14 11,15.5 6,14 0,15.2" />
+        <rect class="parcelles__ocre" x="23" y="0" width="10" height="10" />
+        <polygon class="parcelles__nuit" points="36,0 44,0 44,19 41,18 38,19.5 36,18.5" />
+        <rect class="parcelles__vert-clair" x="0" y="19" width="10" height="11" />
+        <rect class="parcelles__ambre" x="13" y="19" width="7" height="5" />
+        <rect class="parcelles__vert-clair" x="23" y="13" width="10" height="9" />
+        <rect class="parcelles__vert" x="23" y="25" width="21" height="5" />
+      </svg>
+      VB Info
+    </a>
     <nav aria-label="Principal">
       <ul>
         {liens.map(([texte, lien]) => <li><a href={lien}>{texte}</a></li>)}

@@ -72,14 +72,16 @@ a {
 }
 
 /* En-tête et haut de page */
-.entete,
 .hero {
   background: var(--vert);
   color: var(--lin);
 }
 
+/* En-tête clair, dans le style de la couverture Bocage */
 .entete {
-  border-bottom: 1px solid var(--trait-clair);
+  background: var(--lin);
+  color: var(--encre);
+  border-bottom: 1.5px solid var(--vert);
 }
 
 .entete__ligne {
@@ -92,10 +94,20 @@ a {
 }
 
 .logo {
-  color: var(--lin);
-  font: 700 1.45rem/1 var(--police-titre);
-  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--encre);
+  font: 700 1.6rem/1 var(--police-titre);
+  letter-spacing: -0.025em;
   text-decoration: none;
+}
+
+.logo__parcelles {
+  display: block;
+  width: 2.6rem;
+  height: auto;
+  flex: none;
 }
 
 .entete ul {
@@ -109,7 +121,7 @@ a {
 }
 
 .entete nav a {
-  color: var(--lin);
+  color: var(--encre);
   text-decoration: none;
   padding-block: 0.2rem;
   border-bottom: 2px solid transparent;
@@ -117,7 +129,7 @@ a {
 
 .entete nav a:hover,
 .entete nav a:focus-visible {
-  border-bottom-color: var(--ocre);
+  border-bottom-color: var(--ambre);
 }
 
 .hero {
