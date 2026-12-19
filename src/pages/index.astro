@@ -1,5 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { trouverPhoto, enDev } from '../lib/photos';
+
+const aPortrait = Boolean(trouverPhoto('portrait'));
+
+// Uniquement des démos que tu as faites, ou de vrais sites de clients avec leur accord.
+// Jamais de captures de sites appartenant à d’autres. La légende doit rester exacte.
+const exemples = [
+  { nom: 'exemple-1', alt: 'Page d’accueil d’un site de démonstration', legende: 'Démonstration : site d’artisan, une page' },
+  { nom: 'exemple-2', alt: 'Page d’accueil d’un site de démonstration', legende: 'Démonstration : site de commerce' },
+  { nom: 'exemple-3', alt: 'Page d’accueil d’un site de démonstration', legende: 'Démonstration : site de PME' },
+].filter((e) => enDev || trouverPhoto(e.nom));
 ---
 <Base
   titre="VB Info : sites web pour artisans, commerces et PME de Villers-Bocage"
@@ -121,7 +133,24 @@ import Base from '../layouts/Base.astro';
       </div>
     </div>
   </section>
-
+  {exemples.length > 0 && (
+    <section class="bloc bloc--papier" id="exemples">
+      <div class="cadre">
+        <div class="intro-section">
+          <h2>Exemples de sites</h2>
+          <p>Des démonstrations pour montrer ma façon de travailler.</p>
+        </div>
+        <div class="galerie">
+          {exemples.map((e) => (
+            <figure>
+              <Photo nom={e.nom} alt={e.alt} largeur={1200} hauteur={800} />
+              <figcaption>{e.legende}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
   <section class="bloc bloc--fonce" id="methode">
     <div class="cadre">
       <h2>Comment ça se passe</h2>
@@ -164,7 +193,16 @@ import Base from '../layouts/Base.astro';
       </ol>
     </div>
   </section>
-
+<section class="bloc" id="a-propos">
+    <div class:list={['cadre', 'apropos', { 'apropos--photo': aPortrait || enDev }]}>
+      <Photo nom="portrait" alt="Portrait d’Adam, créateur de VB Info" largeur={720} hauteur={900} classe="apropos__photo" />
+      <div>
+        <h2>Qui vous répond</h2>
+        <p>Je m’appelle Adam et je vis à Villers-Bocage. Je suis formé à la sécurité des réseaux et à la cybersécurité.</p>
+        <p>Quand vous appelez, c’est moi qui décroche. C’est aussi moi qui construis votre site et qui le surveille ensuite.</p>
+      </div>
+    </div>
+  </section>
   <section class="bloc bloc--vert" id="securite">
     <div class="cadre rubrique">
       <div>

@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import { trouverPhoto, enDev } from '../lib/photos';
+
+interface Props {
+  nom: string; // nom du fichier sans extension, dans src/assets/photos/
+  alt: string; // description de la photo, obligatoire
+  largeur: number; // taille d'affichage maximale, en pixels
+  hauteur: number; // la photo est recadrée à ce format
+  classe?: string;
+}
+const { nom, alt, largeur, hauteur, classe = '' } = Astro.props;
+const image = trouverPhoto(nom);
+---
+{image ? (
+  <Image src={image} alt={alt} width={largeur} height={hauteur} class={`photo ${classe}`} loading="lazy" decoding="async" />
+) : enDev ? (
+  <div class={`photo photo--manquante ${classe}`}>
+    <span>Photo à ajouter : <code>src/assets/photos/{nom}.jpg</code></span>
+  </div>
+) : null}
