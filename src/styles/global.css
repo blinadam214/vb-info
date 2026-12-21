@@ -569,6 +569,97 @@ details p {
   color: var(--encre-douce);
 }
 
+/* Propriété : ce qui est à vous, comment partir */
+.propriete {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .propriete {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.propriete__carte {
+  padding: 1.45rem 1.6rem;
+  background: var(--lin);
+  border: 1px solid var(--trait);
+  border-top: 5px solid var(--vert);
+}
+
+.propriete__carte--sortie {
+  border-top-color: var(--ambre);
+}
+
+.propriete__carte h3 {
+  font-size: 1.32rem;
+  margin-bottom: 0.95rem;
+}
+
+.coches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.coches li {
+  position: relative;
+  padding-left: 1.9rem;
+}
+
+.coches li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.8rem;
+  height: 0.45rem;
+  border-left: 2.5px solid var(--vert-clair);
+  border-bottom: 2.5px solid var(--vert-clair);
+  transform: rotate(-45deg);
+}
+
+.propriete__fin {
+  margin: 2rem 0 0;
+  max-width: 40rem;
+  font: 600 1.3rem/1.4 var(--police-titre);
+  color: var(--vert);
+}
+
+/* Vos doutes, franchement */
+.doutes {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0 3rem;
+}
+
+@media (min-width: 52rem) {
+  .doutes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.doutes li {
+  padding-block: 1.45rem;
+  border-top: 1.5px solid var(--vert);
+}
+
+.doutes__doute {
+  margin: 0 0 0.6rem;
+  font: 700 1.3rem/1.3 var(--police-titre);
+  color: var(--vert);
+}
+
+.doutes__reponse {
+  margin: 0;
+  color: var(--encre-douce);
+}
+
 /* Contact */
 .contact__grille {
   display: grid;

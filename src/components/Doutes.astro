@@ -1,0 +1,38 @@
+---
+// Objections fréquentes, réponses franches. Quatre au maximum.
+const doutes = [
+  {
+    doute: 'Mon neveu peut me faire un site gratuit.',
+    reponse:
+      'Très bien pour démarrer. La vraie question, c’est qui le mettra à jour et le protégera dans deux ans. Moi, c’est mon métier, chaque mois.',
+  },
+  {
+    doute: 'Je n’ai ni textes ni photos.',
+    reponse:
+      'C’est le cas de presque tout le monde. Vous me parlez de votre métier, et je peux rédiger les textes avec vous, en option. Pour les photos, celles de votre téléphone valent mieux que des images de banque.',
+  },
+  {
+    doute: '12 mois d’engagement, c’est long.',
+    reponse:
+      'C’est le temps de rentabiliser la mise en place. Ensuite, un mail et un mois de préavis suffisent, sans frais de sortie.',
+  },
+  {
+    doute: 'Vous débutez.',
+    reponse:
+      'Oui, et je le dis. En échange\u00a0: un seul interlocuteur, joignable, installé à Villers-Bocage, et un prix de lancement.',
+  },
+];
+---
+<section class="bloc bloc--papier" id="doutes" aria-labelledby="doutes-titre">
+  <div class="cadre">
+    <h2 id="doutes-titre">Vos doutes, franchement</h2>
+    <ul class="doutes">
+      {doutes.map(({ doute, reponse }) => (
+        <li>
+          <p class="doutes__doute">«&nbsp;{doute}&nbsp;»</p>
+          <p class="doutes__reponse">{reponse}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

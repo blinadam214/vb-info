@@ -37,6 +37,7 @@ const donnees = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(donnees)} />
+    <slot name="head" />
   </head>
   <body>
     <a class="saut" href="#contenu">Aller au contenu</a>
