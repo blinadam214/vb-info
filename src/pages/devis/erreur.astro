@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base titre="Demande non envoyée | VB Info" description="Votre demande de devis n’a pas pu être transmise.">
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="bloc bloc--papier">
+    <div class="cadre resultat">
+      <h1>Votre demande n’a pas pu être envoyée</h1>
+      <p>
+        Un champ obligatoire est peut-être incomplet, ou l’envoi a rencontré un problème technique.
+        Revenez à la page précédente&nbsp;: dans la plupart des navigateurs, vos réponses y sont conservées.
+      </p>
+      <p>
+        Si le problème persiste, écrivez-moi directement à <a href="mailto:contact@vb-info.fr">contact@vb-info.fr</a>.
+      </p>
+      <p><a class="bouton" href="/devis/">Revenir au formulaire</a></p>
+    </div>
+  </section>
+</Base>
