@@ -1,35 +1,35 @@
 ---
-// Objections fréquentes, réponses franches. Quatre au maximum.
+// Objections fréquentes avant engagement, avec une réponse précise. Quatre au maximum.
 const doutes = [
   {
-    doute: 'Mon neveu peut me faire un site gratuit.',
+    doute: 'Un proche peut me créer un site gratuitement.',
     reponse:
-      'Très bien pour démarrer. La vraie question, c’est qui le mettra à jour et le protégera dans deux ans. Moi, c’est mon métier, chaque mois.',
+      'C’est une solution valable pour démarrer. La vraie question est de savoir qui assurera les mises à jour et la sécurité du site dans la durée. C’est précisément le service que j’assure chaque mois.',
   },
   {
     doute: 'Je n’ai ni textes ni photos.',
     reponse:
-      'C’est le cas de presque tout le monde. Vous me parlez de votre métier, et je peux rédiger les textes avec vous, en option. Pour les photos, celles de votre téléphone valent mieux que des images de banque.',
+      'C’est une situation courante. Nous faisons le point ensemble sur votre activité, et je peux rédiger les textes avec vous, en option. Des photos prises avec votre téléphone, authentiques, sont souvent plus efficaces que des images de banque.',
   },
   {
-    doute: '12 mois d’engagement, c’est long.',
+    doute: 'Un engagement de 12 mois me paraît long.',
     reponse:
-      'C’est le temps de rentabiliser la mise en place. Ensuite, un mail et un mois de préavis suffisent, sans frais de sortie.',
+      'Cette durée correspond au temps nécessaire pour amortir la mise en place du site. Au-delà, la résiliation se fait par simple e-mail, avec un mois de préavis et sans frais.',
   },
   {
-    doute: 'Vous débutez.',
+    doute: 'Vous êtes en début d’activité.',
     reponse:
-      'Oui, et je le dis. En échange\u00a0: un seul interlocuteur, joignable, installé à Villers-Bocage, et un prix de lancement.',
+      'C’est exact. En contrepartie, vous bénéficiez d’un interlocuteur unique, disponible et basé à Villers-Bocage, ainsi que d’un tarif de lancement.',
   },
 ];
 ---
 <section class="bloc bloc--papier" id="doutes" aria-labelledby="doutes-titre">
   <div class="cadre">
-    <h2 id="doutes-titre">Vos doutes, franchement</h2>
+    <h2 id="doutes-titre">Avant de vous engager</h2>
     <ul class="doutes">
       {doutes.map(({ doute, reponse }) => (
         <li>
-          <p class="doutes__doute">«&nbsp;{doute}&nbsp;»</p>
+          <h3 class="doutes__doute">{doute}</h3>
           <p class="doutes__reponse">{reponse}</p>
         </li>
       ))}
