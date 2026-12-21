@@ -145,6 +145,39 @@ a {
   border-bottom-color: var(--ambre);
 }
 
+.entete__devis {
+  padding: 0.55rem 1.05rem;
+  background: var(--ocre);
+  color: var(--nuit);
+  font: 700 0.98rem/1.3 var(--police-texte);
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+.entete__devis:hover,
+.entete__devis:focus-visible {
+  background: #d89a3c;
+}
+
+.entete__devis[aria-current='page'] {
+  box-shadow: inset 0 -3px 0 var(--vert);
+}
+
+/* Mobile : le logo et « Devis » sur la première ligne, le menu dessous */
+@media (max-width: 47.99rem) {
+  .entete__ligne nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+/* Ordinateur : menu puis « Devis » à droite */
+@media (min-width: 48rem) {
+  .entete__ligne nav {
+    margin-left: auto;
+  }
+}
+
 .hero {
   padding-top: clamp(2.5rem, 6.5vw, 5rem);
 }

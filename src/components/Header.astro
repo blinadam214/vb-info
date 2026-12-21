@@ -37,6 +37,7 @@ const liens = [
         {liens.map(([texte, lien]) => <li><a href={lien}>{texte}</a></li>)}
       </ul>
     </nav>
+    <a class="entete__devis" href="/devis/" aria-current={Astro.url.pathname.startsWith('/devis') ? 'page' : undefined}>Devis</a>
   </div>
 </header>
 
