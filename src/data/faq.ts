@@ -56,8 +56,7 @@ export const faq: QuestionFaq[] = [
   },
   {
     question: 'Que se passe-t-il en cas de panne\u00a0?',
-    reponse: 'Nous sommes alertés et j’interviens. Délai d’intervention\u00a0:',
-    aRemplacer: '[À REMPLACER]',
+    reponse: 'Nous sommes alertés et j’interviens en moins de 24\u00a0h.',
   },
 ];
 
