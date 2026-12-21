@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Bandeau from '../components/Bandeau.astro';
+import Propriete from '../components/Propriete.astro';
+import Doutes from '../components/Doutes.astro';
+import { faq, faqJsonLd } from '../data/faq';
 import { trouverPhoto, enDev } from '../lib/photos';
 
 const aPortrait = Boolean(trouverPhoto('portrait'));
@@ -18,6 +21,10 @@ const exemples = [
   titre="VB Info : sites web pour artisans, commerces et PME de Villers-Bocage"
   description="Nous créons, hébergeons et surveillons le site web des artisans, commerçants et PME autour de Villers-Bocage. Un interlocuteur local, un site protégé dès sa conception."
 >
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd())} />
+  </Fragment>
+
   <section class="hero">
     <div class="cadre hero__grille">
       <div>
@@ -136,6 +143,8 @@ const exemples = [
       </div>
     </div>
   </section>
+  <Propriete />
+
   {exemples.length > 0 && (
     <section class="bloc bloc--papier" id="exemples">
       <div class="cadre">
@@ -206,6 +215,8 @@ const exemples = [
       </div>
     </div>
   </section>
+  <Doutes />
+
   <section class="bloc bloc--vert" id="securite">
     <div class="cadre rubrique">
       <div>
@@ -228,22 +239,16 @@ const exemples = [
   <section class="bloc bloc--papier" id="questions">
     <div class="cadre faq-liste">
       <h2>Les questions qu’on me pose</h2>
-      <details>
-        <summary>Combien ça coûte&nbsp;?</summary>
-        <p>Les tarifs sont dans le tableau plus haut. Le devis écrit confirme le prix exact avant que vous ne vous engagiez.</p>
-      </details>
-      <details>
-        <summary>À qui appartient le site&nbsp;?</summary>
-        <p>À vous. Le nom de domaine est enregistré à votre nom, et le site vous est remis. <span class="a-remplacer">[ENGAGEMENT À CONFIRMER]</span></p>
-      </details>
-      <details>
-        <summary>Dois-je fournir les textes et les photos&nbsp;?</summary>
-        <p>Oui, vous me les fournissez. Je peux rédiger les textes avec vous, en option. Pour les photos, les vôtres valent mieux que des images de banque, même prises au téléphone.</p>
-      </details>
-      <details>
-        <summary>Et si le site tombe en panne&nbsp;?</summary>
-        <p>Nous sommes prévenus et j’interviens. Délai d’intervention&nbsp;: <span class="a-remplacer">[À REMPLACER]</span>.</p>
-      </details>
+      {faq.map((q) => (
+        <details>
+          <summary>{q.question}</summary>
+          <p>
+            {q.reponse}
+            {q.aRemplacer && <> <span class="a-remplacer">{q.aRemplacer}</span>.</>}
+            {q.lien && <> <a href={q.lien.href}>{q.lien.texte}</a>.</>}
+          </p>
+        </details>
+      ))}
     </div>
   </section>
 
