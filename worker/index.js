@@ -42,10 +42,17 @@ async function traiterDevis(request, env, url) {
   }
 
   // Champ piège invisible : un humain le laisse vide. On ne signale rien au robot.
-  if (texte(donnees, 'adresse_complementaire')) return rediriger(url, '/devis/merci/');
+  // Nom volontairement neutre, pour que le remplissage automatique du navigateur l'ignore.
+  if (texte(donnees, 'vb_zx_verif')) {
+    console.log('Devis ignoré : champ piège rempli.');
+    return rediriger(url, '/devis/merci/');
+  }
 
   const demande = lireDemande(donnees);
-  if (!demande) return rediriger(url, '/devis/erreur/');
+  if (!demande) {
+    console.log('Devis refusé : champ manquant ou invalide.');
+    return rediriger(url, '/devis/erreur/');
+  }
 
   if (!env.EMAIL || !env.DEVIS_DESTINATAIRE) {
     console.error('Devis non envoyé : liaison EMAIL ou secret DEVIS_DESTINATAIRE absent.');
@@ -65,6 +72,7 @@ async function traiterDevis(request, env, url) {
     return rediriger(url, '/devis/erreur/');
   }
 
+  console.log('Devis envoyé.');
   return rediriger(url, '/devis/merci/');
 }
 
