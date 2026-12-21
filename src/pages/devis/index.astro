@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+import { formules, contenus, delais, limites } from '../../data/devis.js';
+---
+<Base
+  titre="Demande de devis | VB Info"
+  description="Décrivez votre projet de site internet en quelques minutes : VB Info vous adresse un devis écrit et détaillé. Villers-Bocage et alentours."
+>
+  <section class="bloc bloc--papier devis">
+    <div class="cadre devis__grille">
+      <div class="devis__intro">
+        <h1>Demande de devis</h1>
+        <p class="devis__chapeau">
+          Décrivez votre projet en quelques minutes. Je vous réponds sous <span class="a-remplacer">[24 h]</span>, du lundi au vendredi,
+          avec un devis écrit ou une proposition d’échange si votre projet le nécessite.
+        </p>
+        <aside class="devis__suite" aria-label="Après votre demande">
+          <h2>Après votre demande</h2>
+          <ol>
+            <li>J’étudie votre demande et, si besoin, je vous contacte pour la préciser.</li>
+            <li>Je vous adresse un devis détaillé&nbsp;: ce qui est inclus, ce qui ne l’est pas, et le prix définitif.</li>
+            <li>Vous le validez ou me faites part de vos remarques.</li>
+          </ol>
+          <p>Les tarifs de référence figurent sur la <a href="/#tarifs">page d’accueil</a>.</p>
+        </aside>
+      </div>
+
+      <form class="formulaire" action="/devis/envoyer" method="post">
+        <p class="formulaire__legende">Les champs marqués d’un <span aria-hidden="true">*</span><span class="visuellement-cache">astérisque</span> sont obligatoires.</p>
+
+        <fieldset>
+          <legend>Vous</legend>
+          <div class="champs">
+            <div class="champ">
+              <label for="nom">Nom et prénom <span aria-hidden="true">*</span></label>
+              <input id="nom" name="nom" type="text" autocomplete="name" required maxlength={limites.nom} />
+            </div>
+            <div class="champ">
+              <label for="entreprise">Entreprise <span aria-hidden="true">*</span></label>
+              <input id="entreprise" name="entreprise" type="text" autocomplete="organization" required maxlength={limites.entreprise} />
+            </div>
+            <div class="champ">
+              <label for="activite">Activité <span aria-hidden="true">*</span></label>
+              <input id="activite" name="activite" type="text" required maxlength={limites.activite} aria-describedby="activite-aide" />
+              <p class="champ__aide" id="activite-aide">Par exemple&nbsp;: menuisier, boulangerie, cabinet comptable.</p>
+            </div>
+            <div class="champ">
+              <label for="commune">Commune <span aria-hidden="true">*</span></label>
+              <input id="commune" name="commune" type="text" autocomplete="address-level2" required maxlength={limites.commune} />
+            </div>
+            <div class="champ">
+              <label for="email">E-mail <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength={limites.email} />
+            </div>
+            <div class="champ">
+              <label for="telephone">Téléphone</label>
+              <input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength={limites.telephone} pattern="[0-9+().\s\-]{6,30}" />
+            </div>
+          </div>
+          <label class="case">
+            <input type="checkbox" name="rappel" value="oui" />
+            <span>Je préfère être rappelé par téléphone.</span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Votre projet</legend>
+
+          <fieldset class="choix">
+            <legend>Formule envisagée <span aria-hidden="true">*</span></legend>
+            <div class="choix__options">
+              {formules.map((o, i) => (
+                <label class="option">
+                  <input type="radio" name="formule" value={o.valeur} required={i === 0} />
+                  <span>{o.libelle}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="choix">
+            <legend>Textes et photos <span aria-hidden="true">*</span></legend>
+            <div class="choix__options">
+              {contenus.map((o, i) => (
+                <label class="option">
+                  <input type="radio" name="contenus" value={o.valeur} required={i === 0} />
+                  <span>{o.libelle}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="champs">
+            <div class="champ">
+              <label for="delai">Délai souhaité <span aria-hidden="true">*</span></label>
+              <select id="delai" name="delai" required>
+                <option value="">Choisir</option>
+                {delais.map((o) => <option value={o.valeur}>{o.libelle}</option>)}
+              </select>
+            </div>
+            <div class="champ">
+              <label for="site_actuel">Site actuel, s’il existe</label>
+              <input id="site_actuel" name="site_actuel" type="url" inputmode="url" placeholder="https://" maxlength={limites.site_actuel} />
+            </div>
+          </div>
+
+          <div class="champ">
+            <label for="message">Décrivez votre besoin <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="6" required minlength="10" maxlength={limites.message} aria-describedby="message-aide"></textarea>
+            <p class="champ__aide" id="message-aide">Les pages souhaitées, ce que vos clients doivent trouver, une date importante, un site qui vous plaît.</p>
+          </div>
+        </fieldset>
+
+        <div class="piege" aria-hidden="true">
+          <label for="adresse_complementaire">Ne pas remplir ce champ</label>
+          <input id="adresse_complementaire" name="adresse_complementaire" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <label class="case case--consentement">
+          <input type="checkbox" name="consentement" value="oui" required />
+          <span>
+            J’accepte que ces informations soient utilisées pour répondre à ma demande de devis. <span aria-hidden="true">*</span>
+          </span>
+        </label>
+        <p class="formulaire__rgpd">
+          Vos informations servent uniquement à traiter votre demande. Elles ne sont ni revendues ni utilisées à des fins publicitaires,
+          et sont supprimées au plus tard trois ans après notre dernier échange. Vous pouvez demander leur consultation, leur correction
+          ou leur suppression à <a href="mailto:contact@vb-info.fr">contact@vb-info.fr</a>.
+          Détails dans les <a href="/mentions-legales/">mentions légales</a>.
+        </p>
+
+        <button class="bouton" type="submit">Envoyer ma demande</button>
+      </form>
+    </div>
+  </section>
+</Base>

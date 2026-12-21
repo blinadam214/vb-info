@@ -698,6 +698,246 @@ details p {
   color: var(--encre-douce);
 }
 
+/* Demande de devis */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.devis__grille {
+  display: grid;
+  gap: 2.5rem 4rem;
+  align-items: start;
+}
+
+@media (min-width: 60rem) {
+  .devis__grille {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .devis__intro {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.devis__chapeau {
+  font-size: 1.12rem;
+  color: var(--encre-douce);
+}
+
+.devis__suite {
+  margin-top: 2rem;
+  padding: 1.4rem 1.5rem;
+  background: var(--lin);
+  border-top: 5px solid var(--vert);
+}
+
+.devis__suite h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.3rem;
+  color: var(--vert);
+}
+
+.devis__suite ol {
+  margin: 0 0 1rem;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.devis__suite p {
+  margin: 0;
+  color: var(--encre-douce);
+}
+
+.formulaire {
+  display: grid;
+  gap: 1.75rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  background: var(--lin);
+  border: 1.5px solid var(--vert);
+}
+
+.formulaire__legende,
+.formulaire__rgpd {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--encre-douce);
+}
+
+.formulaire fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.formulaire > fieldset > legend {
+  margin-bottom: 1.1rem;
+  padding: 0 0 0.35rem;
+  width: 100%;
+  border-bottom: 1.5px solid var(--vert);
+  font: 700 1.35rem/1.2 var(--police-titre);
+  color: var(--vert);
+}
+
+.champs {
+  display: grid;
+  gap: 1.1rem 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .champs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.champ {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.champ label,
+.choix > legend {
+  font: 700 0.98rem/1.3 var(--police-texte);
+  color: var(--encre);
+}
+
+.choix > legend {
+  margin-bottom: 0.55rem;
+  padding: 0;
+}
+
+.champ__aide {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--encre-douce);
+}
+
+.formulaire input[type='text'],
+.formulaire input[type='email'],
+.formulaire input[type='tel'],
+.formulaire input[type='url'],
+.formulaire select,
+.formulaire textarea {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--papier);
+  color: var(--encre);
+  border: 1.5px solid rgba(29, 56, 43, 0.55);
+  border-radius: 2px;
+  font: 1rem/1.4 var(--police-texte);
+}
+
+.formulaire textarea {
+  resize: vertical;
+}
+
+.formulaire input:focus-visible,
+.formulaire select:focus-visible,
+.formulaire textarea:focus-visible {
+  outline: 3px solid var(--ambre);
+  outline-offset: 1px;
+  border-color: var(--vert);
+}
+
+.formulaire input:user-invalid,
+.formulaire select:user-invalid,
+.formulaire textarea:user-invalid {
+  border-color: #9b3b22;
+  box-shadow: inset 4px 0 0 #9b3b22;
+}
+
+.choix__options {
+  display: grid;
+  gap: 0.6rem;
+}
+
+@media (min-width: 40rem) {
+  .choix__options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.75rem 0.85rem;
+  background: var(--papier);
+  border: 1.5px solid var(--trait);
+  border-radius: 2px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: var(--vert-clair);
+}
+
+.option:has(input:checked) {
+  border-color: var(--vert);
+  box-shadow: inset 0 0 0 1px var(--vert);
+  background: #fbf8ef;
+}
+
+.option input,
+.case input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.12rem 0 0;
+  accent-color: var(--vert);
+}
+
+.case {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.case--consentement {
+  font-weight: 600;
+}
+
+.piege {
+  position: absolute;
+  left: -100vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.formulaire .bouton {
+  justify-self: start;
+  border: 0;
+  cursor: pointer;
+}
+
+.resultat {
+  max-width: 44rem;
+}
+
+.resultat .bouton {
+  margin-top: 0.5rem;
+}
+
+.contact__action {
+  margin-top: 1.4rem;
+}
+
 /* Pied de page */
 .pied {
   background: var(--nuit);
