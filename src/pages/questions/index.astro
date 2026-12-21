@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import TitrePage from '../../components/TitrePage.astro';
+import { faq, faqJsonLd } from '../../data/faq';
+---
+<Base
+  titre="Questions fréquentes | VB Info"
+  description="Coût d’un site, abonnement, délais, propriété du site, modifications, référencement : les réponses aux questions fréquentes sur VB Info."
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd())} />
+  </Fragment>
+
+  <TitrePage suivant="papier" titre="Questions fréquentes" chapeau="Coût, délais, propriété du site, modifications : l’essentiel avant de vous lancer." />
+
+  <section class="bloc bloc--papier" id="questions">
+    <div class="cadre faq-liste">
+      <h2>Questions fréquentes</h2>
+      {faq.map((q) => (
+        <details>
+          <summary>{q.question}</summary>
+          <p>
+            {q.reponse}
+            {q.aRemplacer && <> <span class="a-remplacer">{q.aRemplacer}</span>.</>}
+            {q.lien && <> <a href={q.lien.href}>{q.lien.texte}</a>.</>}
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,10 +1,14 @@
 ---
 const liens = [
-  ['Offres', '/#offres'],
-  ['Méthode', '/#methode'],
-  ['Sécurité', '/#securite'],
-  ['Contact', '/#contact'],
+  ['Accueil', '/'],
+  ['Prestations et tarifs', '/prestations/'],
+  ['Déroulement d’un projet', '/methode/'],
+  ['Sécurité', '/securite/'],
+  ['Votre interlocuteur', '/a-propos/'],
+  ['Questions fréquentes', '/questions/'],
+  ['Contact', '/contact/'],
 ];
+const actuel = Astro.url.pathname;
 ---
 <header class="entete">
   <svg class="entete__parcelles" viewBox="0 0 1200 68" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
@@ -32,10 +36,15 @@ const liens = [
   </svg>
   <div class="cadre entete__ligne">
     <a class="logo" href="/">VB Info</a>
-    <nav aria-label="Principal">
-      <ul>
-        {liens.map(([texte, lien]) => <li><a href={lien}>{texte}</a></li>)}
-      </ul>
+    <nav class="entete__nav" aria-label="Principal">
+      <details class="menu">
+        <summary class="menu__bouton">Menu</summary>
+        <ul class="menu__liste">
+          {liens.map(([texte, lien]) => (
+            <li><a href={lien} aria-current={actuel === lien ? 'page' : undefined}>{texte}</a></li>
+          ))}
+        </ul>
+      </details>
     </nav>
     <a class="entete__devis" href="/devis/" aria-current={Astro.url.pathname.startsWith('/devis') ? 'page' : undefined}>Devis</a>
   </div>

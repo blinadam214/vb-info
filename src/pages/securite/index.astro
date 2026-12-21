@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import TitrePage from '../../components/TitrePage.astro';
+---
+<Base
+  titre="Sécurité de votre site | VB Info"
+  description="Un site sans WordPress ni extension, sans espace d’administration, avec HTTPS et des en-têtes de sécurité renforcés. Conçu par un professionnel formé à la cybersécurité."
+>
+  <TitrePage suivant="vert" titre="Sécurité" chapeau="Un site sans porte d’entrée inutile, conçu par un professionnel formé à la cybersécurité." />
+
+  <section class="bloc bloc--vert" id="securite">
+    <div class="cadre rubrique">
+      <div>
+        <h2>Un site simple, donc difficile à pirater</h2>
+        <p class="rubrique__note">
+          Je suis formé à la cybersécurité (licence Sécurité des réseaux et cybersécurité).
+          Nous appliquons ces compétences pour que votre site n’expose aucune porte d’entrée inutile.
+        </p>
+      </div>
+      <ul class="verifs">
+        <li>Ni WordPress ni extensions&nbsp;: ce sont les cibles privilégiées des pirates.</li>
+        <li>Aucun mot de passe d’administration à dérober, puisqu’il n’existe pas d’espace d’administration.</li>
+        <li>Connexion chiffrée (HTTPS) et protections actives dans le navigateur de vos visiteurs.</li>
+        <li>Sauvegarde du site à chaque modification, avec retour en arrière possible.</li>
+        <li>Les réglages de sécurité sont publics&nbsp;: vous pouvez <a href="https://securityheaders.com/?q=vb-info.fr&amp;followRedirects=on">les vérifier vous-même</a>.</li>
+      </ul>
+    </div>
+  </section>
+</Base>

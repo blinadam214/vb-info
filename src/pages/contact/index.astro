@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import TitrePage from '../../components/TitrePage.astro';
+---
+<Base
+  titre="Contact | VB Info"
+  description="Contactez VB Info à Villers-Bocage : téléphone, e-mail ou demande de devis en ligne. Réponse en moins de 24 h, du lundi au vendredi."
+>
+  <TitrePage suivant="lin-fonce" titre="Contact" chapeau="Par téléphone, par e-mail ou via le formulaire de devis en ligne." />
+
+  <section class="bloc bloc--calme" id="contact">
+    <div class="cadre contact__grille">
+      <div>
+        <h2>Parlons de votre projet</h2>
+        <p class="contact__dispo">
+          Réponse en moins de 24&nbsp;h, du lundi au vendredi.
+        </p>
+        <p class="contact__action"><a class="bouton" href="/devis/">Demander un devis en ligne</a></p>
+      </div>
+      <div class="contact__coords">
+        <a class="contact-lien" href="tel:+33635121205">06&nbsp;35&nbsp;12&nbsp;12&nbsp;05</a>
+        <a class="contact-lien" href="mailto:contact@vb-info.fr">contact@vb-info.fr</a>
+      </div>
+    </div>
+  </section>
+</Base>

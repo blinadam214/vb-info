@@ -87,7 +87,7 @@ a {
 .entete__ligne {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 2rem;
+  gap: 0.75rem 0.75rem;
   align-items: center;
   justify-content: space-between;
   padding-block: 1.2rem;
@@ -103,7 +103,7 @@ a {
 /* Parcelles décoratives dans la marge gauche de l'en-tête (grands écrans) */
 .entete {
   position: relative;
-  overflow: hidden;
+  z-index: 10;
 }
 
 .entete__parcelles {
@@ -123,27 +123,6 @@ a {
   }
 }
 
-.entete ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font: 600 0.98rem/1.3 var(--police-texte);
-}
-
-.entete nav a {
-  color: var(--encre);
-  text-decoration: none;
-  padding-block: 0.2rem;
-  border-bottom: 2px solid transparent;
-}
-
-.entete nav a:hover,
-.entete nav a:focus-visible {
-  border-bottom-color: var(--ambre);
-}
 
 .entete__devis {
   padding: 0.55rem 1.05rem;
@@ -163,20 +142,6 @@ a {
   box-shadow: inset 0 -3px 0 var(--vert);
 }
 
-/* Mobile : le logo et « Devis » sur la première ligne, le menu dessous */
-@media (max-width: 47.99rem) {
-  .entete__ligne nav {
-    order: 3;
-    flex-basis: 100%;
-  }
-}
-
-/* Ordinateur : menu puis « Devis » à droite */
-@media (min-width: 48rem) {
-  .entete__ligne nav {
-    margin-left: auto;
-  }
-}
 
 .hero {
   padding-top: clamp(2.5rem, 6.5vw, 5rem);
@@ -582,12 +547,12 @@ a {
   max-width: 54rem;
 }
 
-details {
+details:not(.menu) {
   border-top: 1.5px solid var(--vert);
   padding-block: 1.15rem;
 }
 
-details:last-of-type {
+details:not(.menu):last-of-type {
   border-bottom: 1.5px solid var(--vert);
 }
 
@@ -597,7 +562,7 @@ summary {
   color: var(--encre);
 }
 
-details p {
+details:not(.menu) p {
   margin: 0.75rem 0 0;
   color: var(--encre-douce);
 }
@@ -727,6 +692,216 @@ details p {
 }
 
 .contact__dispo {
+  margin: 0;
+  color: var(--encre-douce);
+}
+
+
+/* Menu déroulant (sans JavaScript : élément details) */
+.entete__nav {
+  margin-left: auto;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu__bouton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border: 1.5px solid var(--vert);
+  border-radius: 2px;
+  font: 700 0.98rem/1.3 var(--police-texte);
+  color: var(--vert);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.menu__bouton::marker {
+  content: '';
+}
+
+.menu__bouton::-webkit-details-marker {
+  display: none;
+}
+
+.menu__bouton::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.12rem) rotate(45deg);
+}
+
+.menu[open] > .menu__bouton {
+  background: var(--vert);
+  color: var(--lin);
+}
+
+.menu[open] > .menu__bouton::after {
+  transform: translateY(0.12rem) rotate(225deg);
+}
+
+.menu__liste {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  min-width: 16rem;
+  margin: 0;
+  padding: 0.4rem 0;
+  list-style: none;
+  background: var(--papier);
+  border: 1.5px solid var(--vert);
+  border-top: 4px solid var(--ambre);
+  box-shadow: 0 14px 30px rgba(16, 28, 21, 0.18);
+}
+
+.menu__liste a {
+  display: block;
+  padding: 0.65rem 1.1rem;
+  color: var(--encre);
+  font: 600 1rem/1.3 var(--police-texte);
+  text-decoration: none;
+}
+
+.menu__liste a:hover,
+.menu__liste a:focus-visible {
+  background: var(--lin);
+  color: var(--vert);
+}
+
+.menu__liste a[aria-current='page'] {
+  color: var(--vert);
+  box-shadow: inset 4px 0 0 var(--ambre);
+}
+
+@media (max-width: 30rem) {
+  .menu {
+    position: static;
+  }
+
+  .menu__liste {
+    left: 0;
+    right: 0;
+    min-width: 0;
+    top: auto;
+    margin-top: 0.5rem;
+  }
+
+  .entete__ligne {
+    position: relative;
+  }
+}
+
+/* Titre des pages intérieures */
+.titre-page {
+  position: relative;
+  background: var(--vert);
+  color: var(--lin);
+  padding-top: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.titre-page__contenu {
+  padding-bottom: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.titre-page--continue {
+  border-bottom: 1px solid rgba(239, 232, 216, 0.18);
+}
+
+.lisiere--papier path {
+  fill: var(--papier);
+}
+
+.lisiere--lin-fonce path {
+  fill: var(--lin-fonce);
+}
+
+.titre-page h1 {
+  font-size: clamp(2.3rem, 5vw, 3.6rem);
+  margin-bottom: 0.8rem;
+}
+
+.titre-page__chapeau {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  color: rgba(239, 232, 216, 0.9);
+}
+
+/* Accueil : rubriques */
+.rubriques {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .rubriques {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .rubriques {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rubrique-carte {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.35rem 1.4rem;
+  background: var(--papier);
+  border-top: 5px solid var(--vert);
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.rubrique-carte h3 {
+  font-size: 1.35rem;
+  color: var(--vert);
+  margin-bottom: 0.5rem;
+}
+
+.rubrique-carte p {
+  color: var(--encre-douce);
+}
+
+.rubrique-carte__suite {
+  margin-top: auto;
+  font: 700 0.95rem/1.3 var(--police-texte);
+  color: var(--vert);
+}
+
+.rubrique-carte:hover,
+.rubrique-carte:focus-visible {
+  border-top-color: var(--ambre);
+}
+
+.rubrique-carte:hover .rubrique-carte__suite {
+  text-decoration: underline;
+}
+
+.accueil-devis {
+  display: grid;
+  gap: 1rem 3rem;
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .accueil-devis {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.accueil-devis p {
   margin: 0;
   color: var(--encre-douce);
 }
