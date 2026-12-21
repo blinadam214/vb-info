@@ -1,12 +1,9 @@
 // Worker de vb-info.fr : sert le site statique et reçoit le formulaire de devis.
 // Seule l’adresse /devis/envoyer passe par ce code (voir run_worker_first dans wrangler.jsonc).
 //
-// Pour activer l’envoi des e-mails (une fois vb-info.fr actif chez Cloudflare) :
-//   1. Email Service > Email Sending : ajouter le domaine vb-info.fr.
-//   2. Dans wrangler.jsonc, ajouter : "send_email": [{ "name": "EMAIL" }]
-//   3. Worker vb-info > Paramètres > Variables et secrets : secret DEVIS_DESTINATAIRE
-//      (l’adresse qui reçoit les demandes ; elle n’apparaît ni dans le site ni dans le dépôt).
-// Tant que ces trois points manquent, le visiteur est renvoyé vers /devis/erreur/.
+// Envoi : liaison EMAIL (wrangler.jsonc) depuis devis@vb-info.fr, vers le secret
+// DEVIS_DESTINATAIRE défini dans Cloudflare (Worker vb-info > Variables et secrets).
+// Si l’un des deux manque, le visiteur est renvoyé vers /devis/erreur/.
 
 import { formules, contenus, delais, limites } from '../src/data/devis.js';
 
