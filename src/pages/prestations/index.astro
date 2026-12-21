@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import TitrePage from '../../components/TitrePage.astro';
+import Photo from '../../components/Photo.astro';
+import Propriete from '../../components/Propriete.astro';
+import { trouverPhoto, enDev } from '../../lib/photos';
+
+// Uniquement des démos que tu as faites, ou de vrais sites de clients avec leur accord.
+// Jamais de captures de sites appartenant à d’autres. La légende doit rester exacte.
+const exemples = [
+  { nom: 'exemple-1', alt: 'Page d’accueil d’un site de démonstration', legende: 'Démonstration : site d’artisan, une page' },
+  { nom: 'exemple-2', alt: 'Page d’accueil d’un site de démonstration', legende: 'Démonstration : site de commerce' },
+  { nom: 'exemple-3', alt: 'Page d’accueil d’un site de démonstration', legende: 'Démonstration : site de PME' },
+].filter((e) => enDev || trouverPhoto(e.nom));
+---
+<Base
+  titre="Prestations et tarifs | VB Info"
+  description="Création de sites de 1 à 5 pages, hébergement et suivi à 35 € par mois, autour de Villers-Bocage. Tarifs, offre de lancement et conditions."
+>
+  <TitrePage titre="Prestations et tarifs" chapeau="Je crée votre site, nous l’hébergeons et j’en assure le suivi. Des tarifs clairs, un site qui reste le vôtre." />
+
+  <section class="bloc" id="offres">
+    <div class="cadre">
+      <div class="intro-section">
+        <h2>Nos prestations</h2>
+        <p>
+          Un accompagnement clair, du premier échange au suivi de votre site, sans jargon technique ni espace d’administration à gérer.
+        </p>
+      </div>
+
+      <dl class="lignes">
+        <div class="ligne">
+          <dt>Je crée</dt>
+          <dd>Un site de 1 à 5 pages, adapté aux mobiles et sécurisé dès sa conception.</dd>
+        </div>
+        <div class="ligne">
+          <dt>Nous hébergeons</dt>
+          <dd>Votre site reste accessible en permanence, sur une infrastructure professionnelle, sous votre nom de domaine. Le renouvellement du domaine est inclus.</dd>
+        </div>
+        <div class="ligne">
+          <dt>Je surveille</dt>
+          <dd>Mises à jour, sauvegardes, correction des pannes et une modification mineure de texte ou de photo par mois. Vous n’avez aucune manipulation technique à effectuer.</dd>
+        </div>
+      </dl>
+
+      <div class="tarifs-bloc" id="tarifs">
+        <div>
+          <h3 class="sous-titre">Tarifs</h3>
+          <div class="tableau">
+            <table class="tarifs">
+              <thead>
+                <tr>
+                  <th scope="col">Offre</th>
+                  <th scope="col">Tarif de lancement</th>
+                  <th scope="col">Prix normal</th>
+                  <th scope="col">Délai</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Site d’une page</th>
+                  <td class="prix">350&nbsp;€</td>
+                  <td class="normal">790&nbsp;€</td>
+                  <td>2 semaines</td>
+                </tr>
+                <tr>
+                  <th scope="row">Site jusqu’à 5 pages</th>
+                  <td class="prix">690&nbsp;€</td>
+                  <td class="normal">1&nbsp;490&nbsp;€</td>
+                  <td>3 à 4 semaines</td>
+                </tr>
+                <tr>
+                  <th scope="row">Hébergement, maintenance et sécurité</th>
+                  <td class="prix prix--mensuel" colspan="2">35&nbsp;€ par mois, dès la mise en ligne</td>
+                  <td>Immédiat</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            Prix en euros TTC. Les délais courent à compter de la réception de vos textes et photos.
+          </p>
+        </div>
+
+        <!-- Offre à retirer du site dès que les 5 premiers clients sont signés. -->
+        <aside class="lancement" aria-label="Conditions de l’offre de lancement">
+          <h3>Offre de lancement, réservée aux 5 premiers clients</h3>
+          <ul>
+            <li>Vous fournissez vos textes et vos photos&nbsp;; je peux également les rédiger avec vous, en option.</li>
+            <li>Un cycle de corrections est inclus&nbsp;; les suivants sont facturés à l’heure.</li>
+            <li>En contrepartie&nbsp;: un avis client publié et l’autorisation de présenter votre site.</li>
+            <li>Abonnement de 12 mois, puis résiliable avec un préavis d’un mois.</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <Propriete />
+
+  {exemples.length > 0 && (
+    <section class="bloc bloc--papier" id="exemples">
+      <div class="cadre">
+        <div class="intro-section">
+          <h2>Exemples de sites</h2>
+          <p>Des démonstrations qui illustrent ma méthode de travail.</p>
+        </div>
+        <div class="galerie">
+          {exemples.map((e) => (
+            <figure>
+              <Photo nom={e.nom} alt={e.alt} largeur={1200} hauteur={800} />
+              <figcaption>{e.legende}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

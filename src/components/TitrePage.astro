@@ -1,0 +1,17 @@
+---
+// Bandeau de titre des pages intérieures, dans le vert du hero.
+// `suivant` : fond de la section qui suit, pour que la lisière s'y raccorde.
+interface Props { titre: string; chapeau?: string; suivant?: 'lin' | 'papier' | 'lin-fonce' | 'vert' }
+const { titre, chapeau, suivant = 'lin' } = Astro.props;
+---
+<section class:list={['titre-page', { 'titre-page--continue': suivant === 'vert' }]}>
+  <div class="cadre titre-page__contenu">
+    <h1>{titre}</h1>
+    {chapeau && <p class="titre-page__chapeau">{chapeau}</p>}
+  </div>
+  {suivant !== 'vert' && (
+    <svg class:list={['lisiere', `lisiere--${suivant}`]} viewBox="0 0 1440 68" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 68V34l180-12 240 18 270-24 290 22 260-16 200 14v32H0z" />
+    </svg>
+  )}
+</section>

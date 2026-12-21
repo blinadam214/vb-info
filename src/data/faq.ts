@@ -32,7 +32,7 @@ export const faq: QuestionFaq[] = [
     question: 'À qui appartient le site\u00a0?',
     reponse:
       'À vous. Le nom de domaine est enregistré à votre nom et, en cas de résiliation, je vous remets l’intégralité du site sans frais.',
-    lien: { texte: 'Voir les conditions', href: '#propriete' },
+    lien: { texte: 'Voir les conditions', href: '/prestations/#propriete' },
   },
   {
     question: 'Dois-je fournir les textes et les photos\u00a0?',

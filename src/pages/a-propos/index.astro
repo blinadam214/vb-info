@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import TitrePage from '../../components/TitrePage.astro';
+import Photo from '../../components/Photo.astro';
+import Doutes from '../../components/Doutes.astro';
+import { trouverPhoto, enDev } from '../../lib/photos';
+
+const aPortrait = Boolean(trouverPhoto('portrait'));
+---
+<Base
+  titre="Votre interlocuteur | VB Info"
+  description="Adam, créateur de VB Info, installé à Villers-Bocage et formé à la cybersécurité : un interlocuteur unique pour la création et le suivi de votre site."
+>
+  <TitrePage titre="À propos" chapeau="Un interlocuteur unique, installé à Villers-Bocage." />
+
+<section class="bloc" id="a-propos">
+    <div class:list={['cadre', 'apropos', { 'apropos--photo': aPortrait || enDev }]}>
+      <Photo nom="portrait" alt="Portrait d’Adam, créateur de VB Info" largeur={720} hauteur={900} classe="apropos__photo" />
+      <div>
+        <h2>Votre interlocuteur</h2>
+        <p>Je m’appelle Adam, je suis installé à Villers-Bocage et formé à la sécurité des réseaux et à la cybersécurité.</p>
+        <p>Lorsque vous appelez, c’est moi qui vous réponds. Je conçois également votre site et en assure le suivi.</p>
+      </div>
+    </div>
+  </section>
+  <Doutes />
+</Base>

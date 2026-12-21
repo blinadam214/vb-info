@@ -1,30 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
-import Photo from '../components/Photo.astro';
 import Bandeau from '../components/Bandeau.astro';
-import Propriete from '../components/Propriete.astro';
-import Doutes from '../components/Doutes.astro';
-import { faq, faqJsonLd } from '../data/faq';
-import { trouverPhoto, enDev } from '../lib/photos';
 
-const aPortrait = Boolean(trouverPhoto('portrait'));
-
-// Uniquement des démos que tu as faites, ou de vrais sites de clients avec leur accord.
-// Jamais de captures de sites appartenant à d’autres. La légende doit rester exacte.
-const exemples = [
-  { nom: 'exemple-1', alt: 'Page d’accueil d’un site de démonstration', legende: 'Démonstration : site d’artisan, une page' },
-  { nom: 'exemple-2', alt: 'Page d’accueil d’un site de démonstration', legende: 'Démonstration : site de commerce' },
-  { nom: 'exemple-3', alt: 'Page d’accueil d’un site de démonstration', legende: 'Démonstration : site de PME' },
-].filter((e) => enDev || trouverPhoto(e.nom));
+const rubriques = [
+  { titre: 'Prestations et tarifs', texte: 'Un site de 1 à 5 pages, l’hébergement et le suivi à 35\u00a0€ par mois. Votre site reste votre propriété.', lien: '/prestations/' },
+  { titre: 'Déroulement d’un projet', texte: 'Cinq étapes, de la demande de devis en ligne à la mise en ligne, avec votre part à chaque étape.', lien: '/methode/' },
+  { titre: 'Sécurité', texte: 'Ni WordPress ni extension, aucun espace d’administration à pirater.', lien: '/securite/' },
+  { titre: 'Votre interlocuteur', texte: 'Adam, installé à Villers-Bocage et formé à la cybersécurité. C’est lui qui vous répond.', lien: '/a-propos/' },
+  { titre: 'Questions fréquentes', texte: 'Coût, délais, propriété du site, modifications, référencement.', lien: '/questions/' },
+  { titre: 'Contact', texte: 'Par téléphone au 06\u00a035\u00a012\u00a012\u00a005, par e-mail ou par le formulaire de devis.', lien: '/contact/' },
+];
 ---
 <Base
   titre="VB Info : création de sites internet à Villers-Bocage"
   description="Création, hébergement et suivi de sites internet pour artisans, commerçants et PME autour de Villers-Bocage. Un interlocuteur local, un site sécurisé."
 >
-  <Fragment slot="head">
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd())} />
-  </Fragment>
-
   <section class="hero">
     <div class="cadre hero__grille">
       <div>
@@ -36,7 +26,7 @@ const exemples = [
         </p>
         <div class="actions">
           <a class="bouton" href="/devis/">Demander un devis</a>
-          <a class="lien-secondaire" href="#methode">Découvrir la méthode</a>
+          <a class="lien-secondaire" href="/methode/">Découvrir la méthode</a>
         </div>
       </div>
 
@@ -66,204 +56,30 @@ const exemples = [
 
   <Bandeau />
 
-  <section class="bloc" id="offres">
+  <section class="bloc" aria-labelledby="rubriques-titre">
     <div class="cadre">
-      <div class="intro-section">
-        <h2>Nos prestations</h2>
-        <p>
-          Un accompagnement clair, du premier échange au suivi de votre site, sans jargon technique ni espace d’administration à gérer.
-        </p>
-      </div>
-
-      <dl class="lignes">
-        <div class="ligne">
-          <dt>Je crée</dt>
-          <dd>Un site de 1 à 5 pages, adapté aux mobiles et sécurisé dès sa conception.</dd>
-        </div>
-        <div class="ligne">
-          <dt>Nous hébergeons</dt>
-          <dd>Votre site reste accessible en permanence, sur une infrastructure professionnelle, sous votre nom de domaine. Le renouvellement du domaine est inclus.</dd>
-        </div>
-        <div class="ligne">
-          <dt>Je surveille</dt>
-          <dd>Mises à jour, sauvegardes, correction des pannes et une modification mineure de texte ou de photo par mois. Vous n’avez aucune manipulation technique à effectuer.</dd>
-        </div>
-      </dl>
-
-      <div class="tarifs-bloc" id="tarifs">
-        <div>
-          <h3 class="sous-titre">Tarifs</h3>
-          <div class="tableau">
-            <table class="tarifs">
-              <thead>
-                <tr>
-                  <th scope="col">Offre</th>
-                  <th scope="col">Tarif de lancement</th>
-                  <th scope="col">Prix normal</th>
-                  <th scope="col">Délai</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Site d’une page</th>
-                  <td class="prix">350&nbsp;€</td>
-                  <td class="normal">790&nbsp;€</td>
-                  <td>2 semaines</td>
-                </tr>
-                <tr>
-                  <th scope="row">Site jusqu’à 5 pages</th>
-                  <td class="prix">690&nbsp;€</td>
-                  <td class="normal">1&nbsp;490&nbsp;€</td>
-                  <td>3 à 4 semaines</td>
-                </tr>
-                <tr>
-                  <th scope="row">Hébergement, maintenance et sécurité</th>
-                  <td class="prix prix--mensuel" colspan="2">35&nbsp;€ par mois, dès la mise en ligne</td>
-                  <td>Immédiat</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="note">
-            Prix en euros TTC. Les délais courent à compter de la réception de vos textes et photos.
-          </p>
-        </div>
-
-        <!-- Offre à retirer du site dès que les 5 premiers clients sont signés. -->
-        <aside class="lancement" aria-label="Conditions de l’offre de lancement">
-          <h3>Offre de lancement, réservée aux 5 premiers clients</h3>
-          <ul>
-            <li>Vous fournissez vos textes et vos photos&nbsp;; je peux également les rédiger avec vous, en option.</li>
-            <li>Un cycle de corrections est inclus&nbsp;; les suivants sont facturés à l’heure.</li>
-            <li>En contrepartie&nbsp;: un avis client publié et l’autorisation de présenter votre site.</li>
-            <li>Abonnement de 12 mois, puis résiliable avec un préavis d’un mois.</li>
-          </ul>
-        </aside>
-      </div>
-    </div>
-  </section>
-  <Propriete />
-
-  {exemples.length > 0 && (
-    <section class="bloc bloc--papier" id="exemples">
-      <div class="cadre">
-        <div class="intro-section">
-          <h2>Exemples de sites</h2>
-          <p>Des démonstrations qui illustrent ma méthode de travail.</p>
-        </div>
-        <div class="galerie">
-          {exemples.map((e) => (
-            <figure>
-              <Photo nom={e.nom} alt={e.alt} largeur={1200} hauteur={800} />
-              <figcaption>{e.legende}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-  <section class="bloc bloc--fonce" id="methode">
-    <div class="cadre">
-      <h2>Déroulement d’un projet</h2>
-      <ol class="etapes">
-        <li>
-          <div>
-            <h3>Demande de devis en ligne</h3>
-            <p>Vous décrivez votre projet directement sur le site&nbsp;: votre activité, le nombre de pages souhaité et vos besoins particuliers.</p>
-          </div>
-          <p class="part"><strong>Votre part.</strong> Remplir le <a href="/devis/">formulaire de demande</a>, en quelques minutes.</p>
-        </li>
-        <li>
-          <div>
-            <h3>Devis écrit</h3>
-            <p>Je vous adresse un devis détaillé&nbsp;: ce qui est inclus, ce qui ne l’est pas, et le prix définitif. Si votre projet le nécessite, nous en discutons au préalable par téléphone ou dans vos locaux.</p>
-          </div>
-          <p class="part"><strong>Votre part.</strong> Valider le devis ou me faire part de vos remarques.</p>
-        </li>
-        <li>
-          <div>
-            <h3>Validation de la maquette</h3>
-            <p>Vous découvrez le site avec vos propres textes avant sa réalisation. Nous l’ajustons ensemble.</p>
-          </div>
-          <p class="part"><strong>Votre part.</strong> Relire la maquette et me transmettre vos remarques.</p>
-        </li>
-        <li>
-          <div>
-            <h3>Réalisation et tests</h3>
-            <p>Sur téléphone, tablette et ordinateur, avec l’ensemble des vérifications de sécurité.</p>
-          </div>
-          <p class="part"><strong>Votre part.</strong> Aucune action requise.</p>
-        </li>
-        <li>
-          <div>
-            <h3>Mise en ligne</h3>
-            <p>Le site est publié. Nous faisons ensuite le point sur la procédure de demande de modification.</p>
-          </div>
-          <p class="part"><strong>Votre part.</strong> Me signaler toute évolution de votre activité.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-<section class="bloc" id="a-propos">
-    <div class:list={['cadre', 'apropos', { 'apropos--photo': aPortrait || enDev }]}>
-      <Photo nom="portrait" alt="Portrait d’Adam, créateur de VB Info" largeur={720} hauteur={900} classe="apropos__photo" />
-      <div>
-        <h2>Votre interlocuteur</h2>
-        <p>Je m’appelle Adam, je suis installé à Villers-Bocage et formé à la sécurité des réseaux et à la cybersécurité.</p>
-        <p>Lorsque vous appelez, c’est moi qui vous réponds. Je conçois également votre site et en assure le suivi.</p>
-      </div>
-    </div>
-  </section>
-  <Doutes />
-
-  <section class="bloc bloc--vert" id="securite">
-    <div class="cadre rubrique">
-      <div>
-        <h2>Un site simple, donc difficile à pirater</h2>
-        <p class="rubrique__note">
-          Je suis formé à la cybersécurité (licence Sécurité des réseaux et cybersécurité).
-          Nous appliquons ces compétences pour que votre site n’expose aucune porte d’entrée inutile.
-        </p>
-      </div>
-      <ul class="verifs">
-        <li>Ni WordPress ni extensions&nbsp;: ce sont les cibles privilégiées des pirates.</li>
-        <li>Aucun mot de passe d’administration à dérober, puisqu’il n’existe pas d’espace d’administration.</li>
-        <li>Connexion chiffrée (HTTPS) et protections actives dans le navigateur de vos visiteurs.</li>
-        <li>Sauvegarde du site à chaque modification, avec retour en arrière possible.</li>
-        <li>Les réglages de sécurité sont publics&nbsp;: vous pouvez <a href="https://securityheaders.com/?q=vb-info.fr&amp;followRedirects=on">les vérifier vous-même</a>.</li>
+      <h2 id="rubriques-titre">L’essentiel en un coup d’œil</h2>
+      <ul class="rubriques">
+        {rubriques.map((r) => (
+          <li>
+            <a class="rubrique-carte" href={r.lien}>
+              <h3>{r.titre}</h3>
+              <p>{r.texte}</p>
+              <span class="rubrique-carte__suite" aria-hidden="true">En savoir plus →</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
 
-  <section class="bloc bloc--papier" id="questions">
-    <div class="cadre faq-liste">
-      <h2>Questions fréquentes</h2>
-      {faq.map((q) => (
-        <details>
-          <summary>{q.question}</summary>
-          <p>
-            {q.reponse}
-            {q.aRemplacer && <> <span class="a-remplacer">{q.aRemplacer}</span>.</>}
-            {q.lien && <> <a href={q.lien.href}>{q.lien.texte}</a>.</>}
-          </p>
-        </details>
-      ))}
-    </div>
-  </section>
-
-  <section class="bloc bloc--calme" id="contact">
-    <div class="cadre contact__grille">
+  <section class="bloc bloc--calme">
+    <div class="cadre accueil-devis">
       <div>
-        <h2>Parlons de votre projet</h2>
-        <p class="contact__dispo">
-          Réponse en moins de 24&nbsp;h, du lundi au vendredi.
-        </p>
-        <p class="contact__action"><a class="bouton" href="/devis/">Demander un devis en ligne</a></p>
+        <h2>Un projet de site&nbsp;?</h2>
+        <p>Décrivez-le en quelques minutes&nbsp;: je vous réponds en moins de 24&nbsp;h, du lundi au vendredi.</p>
       </div>
-      <div class="contact__coords">
-        <a class="contact-lien" href="tel:+33635121205">06&nbsp;35&nbsp;12&nbsp;12&nbsp;05</a>
-        <a class="contact-lien" href="mailto:contact@vb-info.fr">contact@vb-info.fr</a>
-      </div>
+      <a class="bouton" href="/devis/">Demander un devis</a>
     </div>
   </section>
 </Base>

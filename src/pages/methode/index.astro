@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import TitrePage from '../../components/TitrePage.astro';
+---
+<Base
+  titre="Déroulement d’un projet | VB Info"
+  description="Les étapes de la création de votre site avec VB Info, de la demande de devis en ligne à la mise en ligne, et ce qui est attendu de votre part."
+>
+  <TitrePage suivant="lin-fonce" titre="Méthode" chapeau="De la demande de devis à la mise en ligne, chaque étape est claire, et votre part est indiquée." />
+
+  <section class="bloc bloc--fonce" id="methode">
+    <div class="cadre">
+      <h2>Déroulement d’un projet</h2>
+      <ol class="etapes">
+        <li>
+          <div>
+            <h3>Demande de devis en ligne</h3>
+            <p>Vous décrivez votre projet directement sur le site&nbsp;: votre activité, le nombre de pages souhaité et vos besoins particuliers.</p>
+          </div>
+          <p class="part"><strong>Votre part.</strong> Remplir le <a href="/devis/">formulaire de demande</a>, en quelques minutes.</p>
+        </li>
+        <li>
+          <div>
+            <h3>Devis écrit</h3>
+            <p>Je vous adresse un devis détaillé&nbsp;: ce qui est inclus, ce qui ne l’est pas, et le prix définitif. Si votre projet le nécessite, nous en discutons au préalable par téléphone ou dans vos locaux.</p>
+          </div>
+          <p class="part"><strong>Votre part.</strong> Valider le devis ou me faire part de vos remarques.</p>
+        </li>
+        <li>
+          <div>
+            <h3>Validation de la maquette</h3>
+            <p>Vous découvrez le site avec vos propres textes avant sa réalisation. Nous l’ajustons ensemble.</p>
+          </div>
+          <p class="part"><strong>Votre part.</strong> Relire la maquette et me transmettre vos remarques.</p>
+        </li>
+        <li>
+          <div>
+            <h3>Réalisation et tests</h3>
+            <p>Sur téléphone, tablette et ordinateur, avec l’ensemble des vérifications de sécurité.</p>
+          </div>
+          <p class="part"><strong>Votre part.</strong> Aucune action requise.</p>
+        </li>
+        <li>
+          <div>
+            <h3>Mise en ligne</h3>
+            <p>Le site est publié. Nous faisons ensuite le point sur la procédure de demande de modification.</p>
+          </div>
+          <p class="part"><strong>Votre part.</strong> Me signaler toute évolution de votre activité.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</Base>
