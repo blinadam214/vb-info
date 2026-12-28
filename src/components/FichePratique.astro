@@ -1,0 +1,21 @@
+---
+// Fiche « En pratique » du hero (fond vert). Une ligne avec `aRemplacer`
+// affiche l'information manquante en surligné, à compléter avant publication.
+interface Ligne { terme: string; valeur?: string; aRemplacer?: string }
+interface Props { lignes: Ligne[]; titre?: string }
+const { lignes, titre = 'En pratique' } = Astro.props;
+---
+<aside class="hero__fiche" aria-label="Repères du service">
+  <h2 class="hero__fiche-titre">{titre}</h2>
+  <dl>
+    {lignes.map((l) => (
+      <div>
+        <dt>{l.terme}</dt>
+        <dd>
+          {l.valeur && <Fragment set:html={l.valeur} />}
+          {l.aRemplacer && <span class="a-remplacer">{l.aRemplacer}</span>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</aside>

@@ -1,6 +1,35 @@
+---
+import { communes } from '../data/communes';
+
+const liens = [
+  ['Création de site à Villers-Bocage', '/creation-site-internet/villers-bocage/'],
+  ['Sites pour artisans du bâtiment', '/site-internet-artisan/'],
+  ['Site piraté ou en panne', '/site-pirate/'],
+  ['Questions fréquentes', '/questions/'],
+  ['Contact', '/contact/'],
+];
+---
 <footer class="pied">
-  <div class="cadre">
-    <p>VB Info, Villers-Bocage (14310).</p>
-    <p><a href="/mentions-legales/">Mentions légales</a></p>
+  <svg class="pied__lisiere" viewBox="0 0 1440 68" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 68V34l180-12 240 18 270-24 290 22 260-16 200 14v32H0z" />
+  </svg>
+  <div class="cadre pied__grille">
+    <section class="pied__zone" aria-labelledby="pied-zone-titre">
+      <h2 class="pied__titre" id="pied-zone-titre">Où j’interviens</h2>
+      <p>Villers-Bocage et le Pré-Bocage, jusqu’à Caen.</p>
+      <p class="pied__communes">{communes.map((c) => c.nom).join(' · ')}</p>
+      <p><a href="/zones-intervention/">Toutes les communes</a></p>
+    </section>
+
+    <nav class="pied__nav" aria-label="Pied de page">
+      <ul>
+        {liens.map(([texte, href]) => <li><a href={href}>{texte}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="pied__bas">
+      <p>VB Info, Villers-Bocage (14310). <a href="tel:+33635121205">06&nbsp;35&nbsp;12&nbsp;12&nbsp;05</a></p>
+      <p><a href="/mentions-legales/">Mentions légales</a></p>
+    </div>
   </div>
 </footer>

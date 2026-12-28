@@ -1,0 +1,21 @@
+---
+// Liste de questions en <details> natifs (lisibles sans JavaScript).
+// `jsonLd` ajoute les données structurées FAQPage de ces questions.
+import { faqJsonLd, type QuestionFaq } from '../data/faq';
+interface Props { questions: QuestionFaq[]; titre?: string; id?: string; jsonLd?: boolean }
+const { questions, titre = 'Questions fréquentes', id, jsonLd = false } = Astro.props;
+---
+<div class="faq-liste">
+  <h2 id={id}>{titre}</h2>
+  {questions.map((q) => (
+    <details>
+      <summary>{q.question}</summary>
+      <p>
+        {q.reponse}
+        {q.aRemplacer && <> <span class="a-remplacer">{q.aRemplacer}</span></>}
+        {q.lien && <> <a href={q.lien.href}>{q.lien.texte}</a>.</>}
+      </p>
+    </details>
+  ))}
+</div>
+{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd(questions))} />}

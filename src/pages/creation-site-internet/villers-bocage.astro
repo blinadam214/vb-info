@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import FichePratique from '../../components/FichePratique.astro';
+import Cadastre from '../../components/Cadastre.astro';
+import Faq from '../../components/Faq.astro';
+import { communes } from '../../data/communes';
+import { faqVillersBocage } from '../../data/faq';
+
+const autour = communes.filter((c) => c.slug !== 'villers-bocage');
+
+const publics = [
+  {
+    titre: 'Artisans du bâtiment',
+    texte: 'Plombiers, électriciens, couvreurs, menuisiers. Vos clients veulent voir vos chantiers, savoir si vous venez jusqu’à chez eux et vous joindre sans chercher.',
+    lien: { texte: 'Les sites pour artisans', href: '/site-internet-artisan/' },
+  },
+  {
+    titre: 'Commerces du centre-bourg',
+    texte: 'Horaires, accès, ce que vous vendez, comment vous joindre. Les informations qu’on cherche sur son téléphone avant de passer la porte.',
+  },
+  {
+    titre: 'Entreprises agricoles et agroalimentaires',
+    texte: 'Vente à la ferme, produits du coin, accueil des professionnels. Un site qui dit clairement qui vous êtes et où vous trouver.',
+  },
+];
+---
+<Base
+  titre="Création de site internet à Villers-Bocage | VB Info"
+  description="Création, hébergement et entretien de sites internet pour les artisans et commerçants de Villers-Bocage et du Pré-Bocage. On se rencontre en vrai."
+>
+  <section class="hero">
+    <Cadastre />
+    <div class="cadre hero__grille">
+      <div>
+        <p class="lieu">Villers-Bocage, Pré-Bocage, Calvados</p>
+        <h1>Création de site internet à Villers-Bocage</h1>
+        <p class="chapeau">
+          Je suis installé à Villers-Bocage. Je crée, j’héberge et j’entretiens les sites des artisans
+          et commerçants du Pré-Bocage. On peut se voir chez vous, à l’atelier ou au café&nbsp;: pas besoin de visio.
+        </p>
+        <div class="actions">
+          <a class="bouton" href="/contact/">Parlons de votre site</a>
+          <a class="lien-secondaire" href="tel:+33635121205">06&nbsp;35&nbsp;12&nbsp;12&nbsp;05</a>
+        </div>
+      </div>
+
+      <FichePratique lignes={[
+        { terme: 'Basé à', valeur: 'Villers-Bocage (14310).' },
+        { terme: 'Déplacement', valeur: 'Jusqu’à 30&nbsp;km autour de Villers-Bocage.' },
+        { terme: 'Délai', valeur: '2 semaines pour un site d’une page, 3 à 4 semaines jusqu’à 5 pages.' },
+        { terme: 'À partir de', valeur: '350&nbsp;€ TTC, offre de lancement.' },
+        { terme: 'Premier rendez-vous', valeur: 'Gratuit, par téléphone ou en visio. Si le projet vous intéresse, on voit la suite ensemble.' },
+      ]} />
+    </div>
+
+    <svg class="lisiere" viewBox="0 0 1440 68" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 68V34l180-12 240 18 270-24 290 22 260-16 200 14v32H0z" />
+    </svg>
+  </section>
+
+  <section class="bloc" aria-labelledby="pour-qui">
+    <div class="cadre">
+      <div class="intro-section">
+        <h2 id="pour-qui">Pour qui, ici</h2>
+        <p>Des entreprises du Pré-Bocage qui veulent un site simple, à jour, et quelqu’un à appeler quand il faut le modifier.</p>
+      </div>
+      <ul class="rubriques">
+        {publics.map((p) => (
+          <li class="carte">
+            <h3>{p.titre}</h3>
+            <p>{p.texte}</p>
+            {p.lien && <p class="carte__lien"><a href={p.lien.href}>{p.lien.texte}</a></p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc bloc--fonce" aria-labelledby="ce-que-je-fais">
+    <div class="cadre">
+      <h2 id="ce-que-je-fais">Ce que je fais</h2>
+      <dl class="lignes">
+        <div class="ligne">
+          <dt>Un site d’une page</dt>
+          <dd>L’essentiel sur une seule page&nbsp;: qui vous êtes, ce que vous faites, où et comment vous joindre. <a href="/prestations/#tarifs">Tarif et délai</a>.</dd>
+        </div>
+        <div class="ligne">
+          <dt>Un site jusqu’à 5 pages</dt>
+          <dd>Une page par prestation, vos réalisations, une page contact. <a href="/prestations/#tarifs">Tarif et délai</a>.</dd>
+        </div>
+        <div class="ligne">
+          <dt>Hébergement, maintenance et sécurité</dt>
+          <dd>Le site reste en ligne, à jour et sauvegardé. <a href="/prestations/#offres">Ce que comprend l’abonnement</a> et <a href="/securite/">comment le site est protégé</a>.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="bloc bloc--vert" aria-labelledby="du-coin">
+    <div class="cadre rubrique">
+      <div>
+        <h2 id="du-coin">Pourquoi un prestataire du coin</h2>
+        <p class="rubrique__note">Un site se fait mieux quand on peut se parler en face. C’est aussi simple que ça.</p>
+      </div>
+      <ul class="verifs">
+        <li>On se rencontre en vrai, chez vous ou à l’atelier. Vous me montrez votre travail, je vous montre le site.</li>
+        <li>Je suis installé ici&nbsp;: on parle des mêmes communes et des mêmes clients.</li>
+        <li>Si le site tombe, j’interviens en moins de 24&nbsp;h.</li>
+        <li>Un seul interlocuteur, joignable par téléphone, du premier rendez-vous au suivi.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="communes-autour">
+    <div class="cadre">
+      <div class="intro-section">
+        <h2 id="communes-autour">Communes autour</h2>
+        <p>Je travaille aussi avec les entreprises des communes voisines, jusqu’à Caen.</p>
+      </div>
+      <ul class="communes">
+        {autour.map((c) => <li>{c.nom}</li>)}
+      </ul>
+      <p class="note"><a href="/zones-intervention/">Toutes les communes où j’interviens</a></p>
+    </div>
+  </section>
+
+  <section class="bloc bloc--papier" aria-labelledby="faq-locale">
+    <div class="cadre">
+      <Faq questions={faqVillersBocage} titre="Vos questions" id="faq-locale" jsonLd />
+    </div>
+  </section>
+
+  <section class="bloc bloc--calme">
+    <div class="cadre accueil-devis">
+      <div>
+        <h2>Parlons de votre site</h2>
+        <p>Par téléphone au <a href="tel:+33635121205">06&nbsp;35&nbsp;12&nbsp;12&nbsp;05</a>, ou en me laissant un message. Je vous réponds en moins de 24&nbsp;h, du lundi au vendredi.</p>
+      </div>
+      <a class="bouton" href="/contact/">Me contacter</a>
+    </div>
+  </section>
+</Base>

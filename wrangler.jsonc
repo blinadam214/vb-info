@@ -5,7 +5,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/devis/envoyer", "/devis/envoyer/"]
+    "run_worker_first": ["/devis/envoyer", "/devis/envoyer/", "/site-pirate/envoyer", "/site-pirate/envoyer/"]
   },
   "observability": { "enabled": true },
   // Domaines servis par ce Worker (www redirigé vers vb-info.fr par une règle Cloudflare)
@@ -13,7 +13,7 @@
     { "pattern": "vb-info.fr", "custom_domain": true },
     { "pattern": "www.vb-info.fr", "custom_domain": true }
   ],
-  // Envoi des demandes de devis (Email Sending, domaine vb-info.fr).
+  // Envoi des formulaires : devis et « Mon site a un problème » (Email Sending, domaine vb-info.fr).
   // Destinataire : secret DEVIS_DESTINATAIRE, défini dans Cloudflare, hors du dépôt.
   "send_email": [{ "name": "EMAIL" }],
   // Le site est servi sur vb-info.fr uniquement (pas d'adresse *.workers.dev en doublon)…

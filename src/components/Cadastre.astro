@@ -1,0 +1,34 @@
+---
+// Plan des parcelles du bocage, ton sur ton, en fond des bandeaux verts.
+// Les haies se dessinent au chargement (CSS uniquement, voir global.css « Cadastre »).
+// Généré une fois pour toutes : haies sinueuses, quelques champs teintés.
+interface Props { variante?: 'hero' | 'titre' }
+const { variante = 'hero' } = Astro.props;
+---
+<svg class:list={['cadastre', `cadastre--${variante}`]} viewBox="0 0 640 560" preserveAspectRatio={variante === 'titre' ? 'xMaxYMid slice' : 'xMaxYMin slice'} aria-hidden="true" focusable="false">
+  <path class="cadastre__champ champ-a r1" d="M488.2 -20L660 -20L660 159.8Q587.6 141.0 517.6 114.9Q509.8 45.9 488.2 -20Z" />
+  <path class="cadastre__champ champ-b r4" d="M127.2 169.2Q208.9 166.4 290.5 170.8Q313.1 223.3 346.0 269.9Q239.2 254.8 132.0 266.4Q134.7 217.5 127.2 169.2Z" />
+  <path class="cadastre__champ champ-c r3" d="M456.3 290.8Q557.4 269.7 660 257.4L660 433.4Q559.2 429.6 461.3 405.1Q446.1 348.5 456.3 290.8Z" />
+  <path class="cadastre__champ champ-b r6" d="M-20 426.2Q70.8 435.5 162.0 440.3Q177.7 509.4 183.7 580L-20 580L-20 426.2Z" />
+  <path class="cadastre__champ champ-a r3" d="M290.5 170.8Q402.3 135.5 517.6 114.9Q491.1 204.3 456.3 290.8Q401.1 280.8 346.0 269.9Q313.1 223.3 290.5 170.8Z" />
+  <path class="cadastre__champ champ-c r5" d="M319.8 396.3Q389.8 412.8 461.3 405.1Q476.3 492.8 494.2 580L339.2 580Q326.0 488.5 319.8 396.3Z" />
+  <path class="cadastre__haie r2" d="M488.2 -20Q509.8 45.9 517.6 114.9" pathLength="1" />
+  <path class="cadastre__haie r2" d="M517.6 114.9Q587.6 141.0 660 159.8" pathLength="1" />
+  <path class="cadastre__haie r3" d="M517.6 114.9Q491.1 204.3 456.3 290.8" pathLength="1" />
+  <path class="cadastre__haie r3" d="M290.5 170.8Q402.3 135.5 517.6 114.9" pathLength="1" />
+  <path class="cadastre__haie r3" d="M456.3 290.8Q557.4 269.7 660 257.4" pathLength="1" />
+  <path class="cadastre__haie r4" d="M346.0 269.9Q401.1 280.8 456.3 290.8" pathLength="1" />
+  <path class="cadastre__haie r4" d="M290.5 170.8Q313.1 223.3 346.0 269.9" pathLength="1" />
+  <path class="cadastre__haie r4" d="M456.3 290.8Q446.1 348.5 461.3 405.1" pathLength="1" />
+  <path class="cadastre__haie r4" d="M461.3 405.1Q559.2 429.6 660 433.4" pathLength="1" />
+  <path class="cadastre__haie r4" d="M127.2 169.2Q208.9 166.4 290.5 170.8" pathLength="1" />
+  <path class="cadastre__haie r4" d="M319.8 396.3Q389.8 412.8 461.3 405.1" pathLength="1" />
+  <path class="cadastre__haie r5" d="M132.0 266.4Q239.2 254.8 346.0 269.9" pathLength="1" />
+  <path class="cadastre__haie r5" d="M461.3 405.1Q476.3 492.8 494.2 580" pathLength="1" />
+  <path class="cadastre__haie r5" d="M127.2 169.2Q134.7 217.5 132.0 266.4" pathLength="1" />
+  <path class="cadastre__haie r5" d="M162.0 440.3Q239.7 414.0 319.8 396.3" pathLength="1" />
+  <path class="cadastre__haie r5" d="M319.8 396.3Q326.0 488.5 339.2 580" pathLength="1" />
+  <path class="cadastre__haie r6" d="M132.0 266.4Q159.9 351.1 162.0 440.3" pathLength="1" />
+  <path class="cadastre__haie r6" d="M162.0 440.3Q177.7 509.4 183.7 580" pathLength="1" />
+  <path class="cadastre__haie r6" d="M-20 426.2Q70.8 435.5 162.0 440.3" pathLength="1" />
+</svg>

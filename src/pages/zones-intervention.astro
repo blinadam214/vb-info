@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import TitrePage from '../components/TitrePage.astro';
+import { communes, lienCommune } from '../data/communes';
+---
+<Base
+  titre="Où j’interviens : Villers-Bocage et Pré-Bocage | VB Info"
+  description="Les communes où VB Info crée, héberge et entretient des sites internet : jusqu’à 30 km autour de Villers-Bocage, du Pré-Bocage à Caen."
+>
+  <TitrePage titre="Où j’interviens" chapeau="Je me déplace jusqu’à 30 km autour de Villers-Bocage, du Pré-Bocage à Caen." />
+
+  <section class="bloc" aria-labelledby="liste-communes">
+    <div class="cadre">
+      <div class="intro-section">
+        <h2 id="liste-communes">Les communes</h2>
+        <p>Je suis installé à Villers-Bocage. Je travaille avec les artisans, commerçants et PME de ces communes.</p>
+      </div>
+      <ul class="communes communes--hub">
+        {communes.map((c) => (
+          <li>{c.page ? <a href={lienCommune(c)}>Création de site internet à {c.nom}</a> : c.nom}</li>
+        ))}
+      </ul>
+      <p class="note">
+        Votre commune n’apparaît pas&nbsp;? Appelez-moi au <a href="tel:+33635121205">06&nbsp;35&nbsp;12&nbsp;12&nbsp;05</a>
+        ou <a href="/contact/">écrivez-moi</a>, nous verrons ensemble.
+      </p>
+    </div>
+  </section>
+</Base>

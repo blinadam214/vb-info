@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import TitrePage from '../components/TitrePage.astro';
+import { serviceJsonLd } from '../data/service';
+
+const contenu = [
+  { titre: 'Vos chantiers en photos', texte: 'Avant, après. Des photos prises au téléphone suffisent. C’est ce que vos clients regardent en premier.' },
+  { titre: 'Les communes où vous intervenez', texte: 'Le client sait tout de suite si vous venez jusqu’à chez lui.' },
+  { titre: 'Vos prestations', texte: 'Ce que vous faites, et ce que vous ne faites pas. Vous évitez les appels qui ne vous concernent pas.' },
+  { titre: 'Un formulaire de demande de devis', texte: 'Type de travaux, commune, délai souhaité. Vous recevez une demande claire par e-mail.' },
+  { titre: 'Vos garanties', texte: 'Assurance, qualifications, avis de vos clients&nbsp;: ce que vous avez, présenté simplement.' },
+  { titre: 'Un numéro qui s’appelle d’un doigt', texte: 'Sur téléphone, on touche le numéro et ça sonne chez vous. Pas besoin de le recopier.' },
+];
+
+// Tableau « Les obligations à afficher » retiré à la demande d'Adam (sources officielles
+// non vérifiées directement). À réintroduire seulement après lecture des textes officiels.
+---
+<Base
+  titre="Site internet pour artisans du bâtiment | VB Info"
+  description="Un site pour plombiers, électriciens, couvreurs et menuisiers du Calvados : vos chantiers, vos communes, un devis en ligne, un numéro qui s’appelle."
+>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(serviceJsonLd(
+    'Site internet pour artisans du bâtiment',
+    'Création de site internet pour artisans du bâtiment',
+    'https://vb-info.fr/site-internet-artisan/',
+  ))} />
+
+  <TitrePage
+    titre="Un site internet pour les artisans du bâtiment, pensé pour le chantier"
+    chapeau="Votre client veut trois choses avant d’appeler : voir votre travail, savoir si vous venez jusqu’à chez lui, et vous joindre sans chercher. Le site est construit autour de ça."
+  />
+
+  <section class="bloc" aria-labelledby="contenu-site">
+    <div class="cadre">
+      <h2 id="contenu-site">Ce que contient votre site</h2>
+      <ul class="rubriques">
+        {contenu.map((c) => (
+          <li class="carte">
+            <h3>{c.titre}</h3>
+            <p set:html={c.texte} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc bloc--vert" aria-labelledby="securite-artisan">
+    <div class="cadre rubrique">
+      <div>
+        <h2 id="securite-artisan">La sécurité, sans jargon</h2>
+        <p class="rubrique__note"><a href="/securite/">Le détail des protections</a></p>
+      </div>
+      <ul class="verifs">
+        <li>Votre site n’a pas d’espace d’administration en ligne&nbsp;: pas de mot de passe à voler.</li>
+        <li>La connexion est chiffrée (HTTPS), et le site est sauvegardé à chaque modification.</li>
+        <li>Je fais les mises à jour. Vous n’avez rien à surveiller.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc bloc--fonce" aria-labelledby="votre-part">
+    <div class="cadre">
+      <div class="intro-section">
+        <h2 id="votre-part">Votre part du travail</h2>
+        <p>
+          Quelques photos de chantiers prises au téléphone, un rendez-vous pour en parler, puis des validations quand je vous montre le site.
+          Rien d’autre. Le reste, je m’en occupe&nbsp;: <a href="/methode/">voir le déroulement</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc bloc--calme">
+    <div class="cadre accueil-devis">
+      <div>
+        <h2>Votre site d’artisan</h2>
+        <p>
+          À partir de 350&nbsp;€ TTC pendant l’offre de lancement (<a href="/prestations/#tarifs">voir les tarifs</a>).
+          Vous êtes du Pré-Bocage&nbsp;? <a href="/creation-site-internet/villers-bocage/">On se voit sur place</a>.
+          Une question&nbsp;: <a href="/contact/">contactez-moi</a>.
+        </p>
+      </div>
+      <a class="bouton" href="/devis/">Demander un devis pour mon site d’artisan</a>
+    </div>
+  </section>
+</Base>
