@@ -93,7 +93,7 @@ export const faqVillersBocage: QuestionFaq[] = [
   {
     question: 'Peut-on se rencontrer\u00a0?',
     reponse:
-      'Oui. Je suis installé à Villers-Bocage et je me déplace dans les communes alentour. Le premier échange peut avoir lieu par téléphone ou dans vos locaux.',
+      'Oui. Je suis installé à Villers-Bocage et je me déplace jusqu’à 30\u00a0km autour. Le premier rendez-vous est gratuit, par téléphone ou en visio. Si le projet vous intéresse, on voit la suite ensemble.',
   },
   {
     question: 'Combien coûte un site à Villers-Bocage\u00a0?',
