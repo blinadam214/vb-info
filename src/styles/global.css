@@ -1643,7 +1643,7 @@ details:not(.menu) > summary:hover {
    colonne par colonne, de gauche à droite. */
 @media (prefers-reduced-motion: no-preference) {
   .entete__parcelles > * {
-    animation: refermer 1.8s cubic-bezier(0.33, 1, 0.68, 1) both;
+    animation: refermer 2.6s cubic-bezier(0.33, 1, 0.68, 1) both;
     /* le décalage part de la première colonne visible (le coin est rogné selon l'écran) */
     animation-delay: calc(0.25s + max(0, var(--col, 0) - var(--debut, 0)) * 0.18s);
   }
@@ -1687,7 +1687,7 @@ details:not(.menu) > summary:hover {
     opacity: 0;
     translate: -12px var(--dy, 0);
   }
-  55% {
+  40% {
     opacity: 1;
   }
 }
