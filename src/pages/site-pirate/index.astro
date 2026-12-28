@@ -1,0 +1,181 @@
+---
+import Base from '../../layouts/Base.astro';
+import TitrePage from '../../components/TitrePage.astro';
+import { serviceJsonLd } from '../../data/service';
+import { problemes, limitesDepannage as lim } from '../../data/depannage.js';
+
+const etapes = [
+  {
+    titre: 'Je regarde ce qui a été touché, et par où c’est entré.',
+    part: 'Me donner les accès à l’hébergement et au nom de domaine.',
+  },
+  {
+    titre: 'Je nettoie, ou je remets une sauvegarde saine.',
+    part: 'Me dire de quand date la dernière version du site que vous savez bonne.',
+  },
+  {
+    titre: 'Je referme la faille&nbsp;: mises à jour, mots de passe, accès.',
+    part: 'Changer les mots de passe que je vous indique.',
+  },
+  {
+    titre: 'Je vous explique par écrit ce qui s’est passé.',
+    part: 'Lire le compte rendu et me poser vos questions.',
+  },
+];
+---
+<Base
+  titre="Site piraté, lent ou en panne : dépannage | VB Info"
+  description="Site piraté, redirigé, très lent ou en panne : je regarde ce qui s’est passé, je nettoie et je referme la faille. Villers-Bocage et Calvados."
+>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(serviceJsonLd(
+    'Dépannage de site internet piraté, lent ou en panne',
+    'Dépannage et sécurisation de site internet',
+    'https://vb-info.fr/site-pirate/',
+  ))} />
+
+  <TitrePage
+    suivant="papier"
+    titre="Votre site a été piraté ? On le remet d’aplomb, puis on ferme la porte"
+    chapeau="Des pages bizarres, une redirection vers un site inconnu, un avertissement de Google ou de votre hébergeur : ne supprimez rien, appelez-moi."
+  />
+
+  <section class="bloc bloc--papier" aria-labelledby="signes">
+    <div class="cadre rubrique">
+      <div>
+        <h2 id="signes">Les signes qui doivent alerter</h2>
+        <p class="contact__action">
+          <a class="bouton" href="tel:+33635121205">Appeler le 06&nbsp;35&nbsp;12&nbsp;12&nbsp;05</a>
+        </p>
+      </div>
+      <ul class="verifs">
+        <li>Des pages ou des liens que vous n’avez pas créés.</li>
+        <li>Vos visiteurs sont redirigés vers un autre site.</li>
+        <li>Un message rouge dans le navigateur à l’ouverture de votre site.</li>
+        <li>Les e-mails envoyés depuis votre domaine arrivent dans les indésirables.</li>
+        <li>Le site est devenu très lent, du jour au lendemain.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc bloc--fonce" aria-labelledby="ordre">
+    <div class="cadre">
+      <h2 id="ordre">Ce que je fais, dans l’ordre</h2>
+      <ol class="etapes">
+        {etapes.map((e) => (
+          <li>
+            <div><h3 set:html={e.titre} /></div>
+            <p class="part"><strong>Votre part.</strong> {e.part}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="ensuite">
+    <div class="cadre tarifs-bloc">
+      <div>
+        <h2 id="ensuite">Le tarif</h2>
+        <p>
+          {/* TODO(Adam) : forfait de diagnostic ou intervention sur devis ? */}
+          <span class="a-remplacer">Tarif à préciser&nbsp;: forfait de diagnostic ou sur devis</span>
+        </p>
+        <p>
+          Pour éviter que ça recommence, vous pouvez aussi repartir sur un site plus simple à protéger,
+          avec le suivi à 35&nbsp;€ TTC par mois&nbsp;: <a href="/prestations/">voir les prestations</a>.
+        </p>
+      </div>
+      {/* TODO(Adam) : valider cet encadré. */}
+      <aside class="lancement" aria-label="Les sites que je crée">
+        <h3>Les sites que je crée</h3>
+        <p>
+          Ils sont statiques&nbsp;: pas d’espace d’administration en ligne à forcer, beaucoup moins de portes d’entrée.{' '}
+          <a href="/securite/">Comment ils sont protégés</a>.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bloc bloc--papier devis" aria-labelledby="probleme-titre">
+    <div class="cadre devis__grille">
+      <div class="devis__intro">
+        <h2 id="probleme-titre">Mon site a un problème</h2>
+        <p class="devis__chapeau">
+          Le plus rapide, c’est le téléphone&nbsp;: <a href="tel:+33635121205">06&nbsp;35&nbsp;12&nbsp;12&nbsp;05</a>.
+          Sinon, décrivez ce que vous voyez&nbsp;: je vous réponds en moins de 24&nbsp;h, du lundi au vendredi.
+        </p>
+      </div>
+
+      <form class="formulaire" action="/site-pirate/envoyer" method="post">
+        <p class="formulaire__legende">Les champs marqués d’un <span aria-hidden="true">*</span><span class="visuellement-cache">astérisque</span> sont obligatoires.</p>
+
+        <fieldset>
+          <legend>Vous</legend>
+          <div class="champs">
+            <div class="champ">
+              <label for="nom">Nom et prénom <span aria-hidden="true">*</span></label>
+              <input id="nom" name="nom" type="text" autocomplete="name" required maxlength={lim.nom} />
+            </div>
+            <div class="champ">
+              <label for="email">E-mail <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength={lim.email} />
+            </div>
+            <div class="champ">
+              <label for="telephone">Téléphone</label>
+              <input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength={lim.telephone} pattern="[0-9+().\s\-]{6,30}" />
+            </div>
+          </div>
+          <label class="case">
+            <input type="checkbox" name="rappel" value="oui" />
+            <span>Je préfère être rappelé par téléphone.</span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Votre site</legend>
+          <div class="champ">
+            <label for="site">Adresse du site <span aria-hidden="true">*</span></label>
+            <input id="site" name="site" type="text" inputmode="url" placeholder="www.exemple.fr" required maxlength={lim.site} />
+          </div>
+
+          <fieldset class="choix">
+            <legend>Ce qui se passe <span aria-hidden="true">*</span></legend>
+            <div class="choix__options">
+              {problemes.map((o, i) => (
+                <label class="option">
+                  <input type="radio" name="probleme" value={o.valeur} required={i === 0} />
+                  <span>{o.libelle}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="champ">
+            <label for="message">Décrivez ce que vous voyez <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="6" required minlength="10" maxlength={lim.message} aria-describedby="message-aide"></textarea>
+            <p class="champ__aide" id="message-aide">Depuis quand, sur quelles pages, le message affiché s’il y en a un. Ne m’envoyez pas de mot de passe ici.</p>
+          </div>
+        </fieldset>
+
+        <div class="piege" aria-hidden="true">
+          <label for="vb_zx_verif">Laisser vide</label>
+          <input id="vb_zx_verif" name="vb_zx_verif" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" />
+        </div>
+
+        <label class="case case--consentement">
+          <input type="checkbox" name="consentement" value="oui" required />
+          <span>
+            J’accepte que ces informations soient utilisées pour répondre à ma demande. <span aria-hidden="true">*</span>
+          </span>
+        </label>
+        <p class="formulaire__rgpd">
+          Vos informations servent uniquement à traiter votre demande. Elles ne sont ni revendues ni utilisées à des fins publicitaires,
+          et sont supprimées au plus tard trois ans après notre dernier échange. Vous pouvez demander leur consultation, leur correction
+          ou leur suppression à <a href="mailto:contact@vb-info.fr">contact@vb-info.fr</a>.
+          Détails dans les <a href="/mentions-legales/">mentions légales</a>.
+        </p>
+
+        <button class="bouton" type="submit">Envoyer</button>
+      </form>
+    </div>
+  </section>
+</Base>

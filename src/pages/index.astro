@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Bandeau from '../components/Bandeau.astro';
+import FichePratique from '../components/FichePratique.astro';
+import Cadastre from '../components/Cadastre.astro';
 
 const rubriques = [
   { titre: 'Prestations et tarifs', texte: 'Un site de 1 à 5 pages, l’hébergement et le suivi à 35\u00a0€ par mois. Votre site reste votre propriété.', lien: '/prestations/' },
@@ -16,9 +18,10 @@ const rubriques = [
   description="Création, hébergement et suivi de sites internet pour artisans, commerçants et PME autour de Villers-Bocage. Un interlocuteur local, un site sécurisé."
 >
   <section class="hero">
+    <Cadastre />
     <div class="cadre hero__grille">
       <div>
-        <p class="lieu">Villers-Bocage et communes alentour, déplacement sur site si nécessaire.</p>
+        <p class="lieu"><a href="/creation-site-internet/villers-bocage/">Villers-Bocage et communes alentour</a>, déplacement sur site si nécessaire.</p>
         <h1>Votre site internet, conçu près de chez vous.</h1>
         <p class="chapeau">
           Artisans, commerçants et PME&nbsp;: je conçois votre site, nous l’hébergeons et j’en assure le suivi.
@@ -30,23 +33,11 @@ const rubriques = [
         </div>
       </div>
 
-      <aside class="hero__fiche" aria-label="Repères du service">
-        <h2 class="hero__fiche-titre">En pratique</h2>
-        <dl>
-          <div>
-            <dt>Format</dt>
-            <dd>1 à 5 pages statiques, rapides sur mobile.</dd>
-          </div>
-          <div>
-            <dt>Sécurité</dt>
-            <dd>Sans WordPress ni extension, en-têtes de sécurité renforcés dès la mise en ligne.</dd>
-          </div>
-          <div>
-            <dt>Suivi</dt>
-            <dd>35&nbsp;€/mois dès la mise en ligne, domaine inclus.</dd>
-          </div>
-        </dl>
-      </aside>
+      <FichePratique lignes={[
+        { terme: 'Format', valeur: '1 à 5 pages statiques, rapides sur mobile.' },
+        { terme: 'Sécurité', valeur: 'Sans WordPress ni extension, en-têtes de sécurité renforcés dès la mise en ligne.' },
+        { terme: 'Suivi', valeur: '35&nbsp;€/mois dès la mise en ligne, domaine inclus.' },
+      ]} />
     </div>
 
     <svg class="lisiere" viewBox="0 0 1440 68" preserveAspectRatio="none" aria-hidden="true" focusable="false">

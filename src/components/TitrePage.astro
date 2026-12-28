@@ -2,9 +2,11 @@
 // Bandeau de titre des pages intérieures, dans le vert du hero.
 // `suivant` : fond de la section qui suit, pour que la lisière s'y raccorde.
 interface Props { titre: string; chapeau?: string; suivant?: 'lin' | 'papier' | 'lin-fonce' | 'vert' }
+import Cadastre from './Cadastre.astro';
 const { titre, chapeau, suivant = 'lin' } = Astro.props;
 ---
 <section class:list={['titre-page', { 'titre-page--continue': suivant === 'vert' }]}>
+  <Cadastre variante="titre" />
   <div class="cadre titre-page__contenu">
     <h1>{titre}</h1>
     {chapeau && <p class="titre-page__chapeau">{chapeau}</p>}
