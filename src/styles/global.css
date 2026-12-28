@@ -1328,6 +1328,8 @@ img.photo { object-fit: cover; }
 .titre-page {
   position: relative;
   isolation: isolate;
+  /* la fiche qui glisse depuis la droite ne doit pas faire défiler la page sur téléphone */
+  overflow-x: clip;
 }
 
 .cadastre {
@@ -1635,4 +1637,56 @@ details:not(.menu) > summary:hover {
 
 @keyframes apparaitre {
   from { opacity: 0; transform: translateY(0.5rem); }
+}
+
+/* En-tête : à l'ouverture, les parcelles du coin se rapprochent et referment les haies,
+   colonne par colonne, de gauche à droite. */
+@media (prefers-reduced-motion: no-preference) {
+  .entete__parcelles > * {
+    animation: refermer 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    /* le décalage part de la première colonne visible (le coin est rogné selon l'écran) */
+    animation-delay: calc(0.1s + max(0, var(--col, 0) - var(--debut, 0)) * 0.09s);
+  }
+
+  .entete__parcelles { --debut: 12; }
+
+  @media (min-width: 1370px) { .entete__parcelles { --debut: 11; } }
+  @media (min-width: 1645px) { .entete__parcelles { --debut: 10; } }
+  @media (min-width: 1820px) { .entete__parcelles { --debut: 9; } }
+  @media (min-width: 1955px) { .entete__parcelles { --debut: 8; } }
+  @media (min-width: 2280px) { .entete__parcelles { --debut: 7; } }
+  @media (min-width: 2425px) { .entete__parcelles { --debut: 6; } }
+  @media (min-width: 2650px) { .entete__parcelles { --debut: 5; } }
+  @media (min-width: 2850px) { .entete__parcelles { --debut: 4; } }
+  @media (min-width: 3195px) { .entete__parcelles { --debut: 3; } }
+  @media (min-width: 3365px) { .entete__parcelles { --debut: 2; } }
+  @media (min-width: 3620px) { .entete__parcelles { --debut: 1; } }
+  @media (min-width: 3765px) { .entete__parcelles { --debut: 0; } }
+
+  .entete__parcelles > .haut { --dy: -12px; }
+  .entete__parcelles > .bas { --dy: 12px; }
+  .entete__parcelles > .plein { --dy: 0px; }
+  .entete__parcelles > .col1 { --col: 0; }
+  .entete__parcelles > .col2 { --col: 1; }
+  .entete__parcelles > .col3 { --col: 2; }
+  .entete__parcelles > .col4 { --col: 3; }
+  .entete__parcelles > .col5 { --col: 4; }
+  .entete__parcelles > .col6 { --col: 5; }
+  .entete__parcelles > .col7 { --col: 6; }
+  .entete__parcelles > .col8 { --col: 7; }
+  .entete__parcelles > .col9 { --col: 8; }
+  .entete__parcelles > .col10 { --col: 9; }
+  .entete__parcelles > .col11 { --col: 10; }
+  .entete__parcelles > .col12 { --col: 11; }
+  .entete__parcelles > .col13 { --col: 12; }
+}
+
+@keyframes refermer {
+  from {
+    opacity: 0;
+    translate: -18px var(--dy, 0);
+  }
+  45% {
+    opacity: 1;
+  }
 }
