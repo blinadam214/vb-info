@@ -1559,29 +1559,9 @@ details:not(.menu) > summary:hover {
 
   /* Défilement : le patchwork du bandeau se met en place, les étapes se suivent */
   @supports (animation-timeline: view()) {
-    /* Les parcelles du bandeau se referment au rythme du défilement, colonne par colonne,
-       de gauche à droite, comme celles de l'en-tête ; elles se rouvrent si l'on remonte. */
-    .parcelles {
-      view-timeline-name: --parcelles;
-    }
-
-    /* propriétés détaillées : le minifieur fusionnerait sinon la timeline dans le raccourci
-       « animation », ce que les navigateurs refusent (la règle entière serait ignorée) */
-    .parcelles > * {
-      animation-name: assembler;
-      animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
-      animation-fill-mode: both;
-      animation-timeline: --parcelles;
-    }
-
-    .parcelles > .haut { --dy: -26px; }
-    .parcelles > .bas { --dy: 26px; }
-    .parcelles > .milieu { --dy: 0px; }
-    .parcelles > .col1 { animation-range: cover 4% cover 30%; }
-    .parcelles > .col2 { animation-range: cover 10% cover 36%; }
-    .parcelles > .col3 { animation-range: cover 16% cover 42%; }
-    .parcelles > .col4 { animation-range: cover 22% cover 48%; }
-
+    /* Les parcelles du bandeau suivent le défilement via public/js/parcelles.js
+       (tous navigateurs). Ci-dessous, propriétés détaillées : le minifieur fusionnerait sinon
+       la timeline dans le raccourci « animation », ce que les navigateurs refusent. */
     .etapes li {
       animation-name: suivre;
       animation-timing-function: linear;
@@ -1629,11 +1609,6 @@ details:not(.menu) > summary:hover {
 
 @keyframes deplier {
   from { opacity: 0; transform: translateY(-0.4rem); }
-}
-
-@keyframes assembler {
-  from { opacity: 0; translate: -20px var(--dy, 0); }
-  45% { opacity: 1; }
 }
 
 @keyframes suivre {
