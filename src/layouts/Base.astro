@@ -12,6 +12,8 @@ interface Props {
 }
 const { titre, description } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
+// Image affichée quand on partage un lien du site (Facebook, WhatsApp, SMS…). 1200 × 630, dans public/.
+const imagePartage = new URL('/partage.jpg', Astro.site).href;
 const donnees = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -38,6 +40,12 @@ const donnees = {
     <meta property="og:title" content={titre} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagePartage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Un ordinateur portable ouvert sur le site de VB Info, à côté d’une boule en verre « Villers-Bocage »" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(donnees)} />
     <slot name="head" />
   </head>
