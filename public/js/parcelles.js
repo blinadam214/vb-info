@@ -1,7 +1,9 @@
 // Bandeau VB Info : les parcelles se referment au rythme de la barre de défilement,
 // colonne par colonne, de gauche à droite (comme celles de l'en-tête), et se rouvrent
-// quand on remonte. Si le bandeau est visible dès l'arrivée (grand écran), l'effet part
-// du haut de la page ; sinon (téléphone), il part du moment où le bandeau apparaît.
+// quand on remonte. Si le bandeau est visible dès l'arrivée (PC), l'effet part du haut
+// de la page. Sinon (téléphone), il part quand la fin de la fiche « En pratique » arrive
+// au milieu de l'écran, et se termine quand les parcelles approchent du haut de l'écran :
+// il se joue sous les yeux, au niveau de « Des sites chaleureux… ».
 // Sans ce script, ou si le visiteur a demandé moins d'animations, les parcelles sont en place.
 (() => {
   const svg = document.querySelector('.parcelles');
@@ -24,8 +26,18 @@
     const hauteurEcran = window.innerHeight;
     const hautBandeau = svg.getBoundingClientRect().top + window.scrollY;
     const defilementMax = document.documentElement.scrollHeight - hauteurEcran;
-    const debut = Math.max(0, hautBandeau - hauteurEcran);
-    const course = Math.max(1, Math.min(hauteurEcran * 0.6, defilementMax - debut));
+    let debut;
+    let course;
+    if (hautBandeau < hauteurEcran) {
+      debut = 0;
+      course = hauteurEcran * 0.6;
+    } else {
+      const hero = document.querySelector('.hero');
+      const finEnPratique = hero ? hero.getBoundingClientRect().bottom + window.scrollY : hautBandeau;
+      debut = Math.max(0, finEnPratique - hauteurEcran * 0.5);
+      course = Math.max(150, hautBandeau - hauteurEcran * 0.15 - debut);
+    }
+    course = Math.max(1, Math.min(course, defilementMax - debut));
     const avancement = borner((window.scrollY - debut) / course);
 
     for (const { el, colonne, dy } of parcelles) {
