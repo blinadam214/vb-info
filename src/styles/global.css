@@ -1247,8 +1247,19 @@ img.photo { object-fit: cover; }
 .illustration .photo { border: 1px solid var(--trait); }
 .illustration figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--encre-douce); }
 .illustration--large { margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+/* Scènes du bocage : fond transparent et bas découpé comme la lisière, donc ni fond ni cadre */
+.illustration .photo--decoupe { background: none; border: 0; }
+.bloc--vert .illustration .photo { border-color: var(--trait-clair); }
+.bloc--vert .illustration figcaption { color: rgba(239, 232, 216, 0.84); }
+.illustration--colonne { max-width: 32rem; }
+.illustration--village { margin-top: clamp(2.5rem, 6vw, 4rem); }
+/* Photo panoramique : resserrée sur le carnet quand l'écran est étroit */
+@media (max-width: 40rem) {
+  .illustration--panorama .photo { aspect-ratio: 4 / 3; object-position: 14% 100%; }
+}
 .duo { display: grid; gap: 2rem 4rem; align-items: center; }
 .duo > * > :last-child { margin-bottom: 0; }
+.duo--intro { margin-bottom: 2.5rem; }
 @media (min-width: 56rem) {
   .duo { grid-template-columns: 7fr 5fr; }
   .duo--inverse { grid-template-columns: 5fr 7fr; }

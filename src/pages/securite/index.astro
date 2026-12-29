@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import TitrePage from '../../components/TitrePage.astro';
+import Photo from '../../components/Photo.astro';
 ---
 <Base
   titre="Sécurité de votre site | VB Info"
@@ -9,7 +10,7 @@ import TitrePage from '../../components/TitrePage.astro';
   <TitrePage suivant="vert" titre="Sécurité" chapeau="Un site sans porte d’entrée inutile, conçu par un professionnel formé à la cybersécurité." />
 
   <section class="bloc bloc--vert" id="securite">
-    <div class="cadre rubrique">
+    <div class="cadre duo">
       <div>
         <h2>Un site simple, donc difficile à pirater</h2>
         <p class="rubrique__note">
@@ -19,14 +20,24 @@ import TitrePage from '../../components/TitrePage.astro';
         <p class="rubrique__note">
           Votre site actuel a été piraté, ou il est en panne&nbsp;? <a href="/site-pirate/">Voir le dépannage</a>.
         </p>
+        <ul class="verifs">
+          <li>Ni WordPress ni extensions&nbsp;: ce sont les cibles privilégiées des pirates.</li>
+          <li>Aucun mot de passe d’administration à dérober, puisqu’il n’existe pas d’espace d’administration.</li>
+          <li>Connexion chiffrée (HTTPS) et protections actives dans le navigateur de vos visiteurs.</li>
+          <li>Sauvegarde du site à chaque modification, avec retour en arrière possible.</li>
+          <li>Les réglages de sécurité sont publics&nbsp;: vous pouvez <a href="https://securityheaders.com/?q=vb-info.fr&amp;followRedirects=on">les vérifier vous-même</a>.</li>
+        </ul>
       </div>
-      <ul class="verifs">
-        <li>Ni WordPress ni extensions&nbsp;: ce sont les cibles privilégiées des pirates.</li>
-        <li>Aucun mot de passe d’administration à dérober, puisqu’il n’existe pas d’espace d’administration.</li>
-        <li>Connexion chiffrée (HTTPS) et protections actives dans le navigateur de vos visiteurs.</li>
-        <li>Sauvegarde du site à chaque modification, avec retour en arrière possible.</li>
-        <li>Les réglages de sécurité sont publics&nbsp;: vous pouvez <a href="https://securityheaders.com/?q=vb-info.fr&amp;followRedirects=on">les vérifier vous-même</a>.</li>
-      </ul>
+      <figure class="illustration illustration--colonne">
+        <Photo
+          nom="boule-en-verre"
+          alt="Un petit village et son clocher, à l’abri dans une boule en verre posée sur un bureau, avec une plaque « Villers-Bocage »."
+          largeur={840}
+          hauteur={1050}
+          sizes="(min-width: 36rem) 32rem, 92vw"
+        />
+        <figcaption>Image d’illustration.</figcaption>
+      </figure>
     </div>
   </section>
 </Base>

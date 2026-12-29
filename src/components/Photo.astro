@@ -7,7 +7,7 @@ interface Props {
   alt: string; // description de la photo, obligatoire
   largeur: number; // taille d'affichage maximale, en pixels
   hauteur: number; // la photo est recadrée à ce format
-  classe?: string;
+  classe?: string; // `photo--decoupe` : image à fond transparent, sans cadre
   sizes?: string; // largeur d'affichage selon l'écran : le navigateur choisit alors la plus petite image suffisante
 }
 const { nom, alt, largeur, hauteur, classe = '', sizes } = Astro.props;
