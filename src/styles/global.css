@@ -379,7 +379,8 @@ a {
   min-width: 0;
 }
 
-@media (min-width: 62rem) {
+/* À partir de 66rem : en dessous, le tableau n'aurait pas la place à côté de l'encadré. */
+@media (min-width: 66rem) {
   .tarifs-bloc {
     grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 0.9fr);
   }
@@ -437,8 +438,57 @@ a {
 
 .tarifs .normal {
   color: var(--encre-douce);
-  text-decoration: line-through;
   white-space: nowrap;
+}
+
+/* Écran étroit : chaque offre devient un bloc, son nom puis prix, prix normal et délai côte à côte. */
+@media (max-width: 41.99rem) {
+  .tableau { position: relative; }
+  .tarifs { min-width: 0; }
+  .tarifs,
+  .tarifs tbody { display: block; }
+
+  .tarifs thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tarifs tbody tr {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.25fr;
+    align-items: start;
+    gap: 0.7rem 0.75rem;
+    padding-block: 1.2rem;
+  }
+
+  .tarifs tbody tr + tr { border-top: 1px solid var(--trait); }
+
+  .tarifs tbody th,
+  .tarifs tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .tarifs tbody th {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .tarifs .prix--mensuel { grid-column: span 2; }
+
+  .tarifs td::before {
+    content: attr(data-titre);
+    content: attr(data-titre) / '';
+    display: block;
+    margin-bottom: 0.25rem;
+    font: 700 0.85rem/1.2 var(--police-texte);
+    color: var(--encre-douce);
+    white-space: normal;
+  }
 }
 
 .note {
