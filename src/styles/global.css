@@ -1559,27 +1559,13 @@ details:not(.menu) > summary:hover {
 
   /* Défilement : le patchwork du bandeau se met en place, les étapes se suivent */
   @supports (animation-timeline: view()) {
-    .bandeau {
-      view-timeline-name: --bandeau;
-    }
-
-    .parcelles > * {
-      transform-box: fill-box;
-      animation: poser linear both;
-      animation-timeline: --bandeau;
-      animation-range: entry 15% cover 45%;
-    }
-
-    .parcelles > :nth-child(1) { --dx: -18px; --dy: -14px; }
-    .parcelles > :nth-child(2) { --dx: 0; --dy: -22px; }
-    .parcelles > :nth-child(3) { --dx: 20px; --dy: -12px; }
-    .parcelles > :nth-child(4) { --dx: -20px; --dy: 16px; }
-    .parcelles > :nth-child(5) { --dx: -6px; --dy: 22px; }
-    .parcelles > :nth-child(6) { --dx: 14px; --dy: 6px; }
-    .parcelles > :nth-child(7) { --dx: 22px; --dy: 18px; }
-
+    /* Les parcelles du bandeau suivent le défilement via public/js/parcelles.js
+       (tous navigateurs). Ci-dessous, propriétés détaillées : le minifieur fusionnerait sinon
+       la timeline dans le raccourci « animation », ce que les navigateurs refusent. */
     .etapes li {
-      animation: suivre linear both;
+      animation-name: suivre;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
@@ -1623,10 +1609,6 @@ details:not(.menu) > summary:hover {
 
 @keyframes deplier {
   from { opacity: 0; transform: translateY(-0.4rem); }
-}
-
-@keyframes poser {
-  from { opacity: 0; translate: var(--dx, 0) var(--dy, 0); }
 }
 
 @keyframes suivre {
