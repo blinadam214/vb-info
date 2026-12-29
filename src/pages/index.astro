@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Bandeau from '../components/Bandeau.astro';
 import FichePratique from '../components/FichePratique.astro';
 import Cadastre from '../components/Cadastre.astro';
+import Photo from '../components/Photo.astro';
+import CarteZone from '../components/CarteZone.astro';
 
 const rubriques = [
   { titre: 'Prestations et tarifs', texte: 'Un site de 1 à 5 pages, l’hébergement et le suivi à 35\u00a0€ par mois. Votre site reste votre propriété.', lien: '/prestations/' },
@@ -47,6 +49,26 @@ const rubriques = [
 
   <Bandeau />
 
+  <section class="bloc bloc--papier" aria-labelledby="interlocuteur-titre">
+    <div class="cadre duo">
+      <figure class="illustration">
+        <Photo
+          nom="bureau"
+          alt="Un ordinateur portable ouvert sur le site vb-info.fr, sur un bureau en bois près d’une fenêtre qui donne sur le bocage. À côté, une boule en verre abrite un petit village, avec une plaque « Villers-Bocage »."
+          largeur={1920}
+          hauteur={1080}
+          sizes="(min-width: 78rem) 40rem, (min-width: 56rem) 52vw, 92vw"
+        />
+        <figcaption>Image d’illustration.</figcaption>
+      </figure>
+      <div>
+        <h2 id="interlocuteur-titre">Un interlocuteur à Villers-Bocage</h2>
+        <p>Je m’appelle Adam, je suis installé à Villers-Bocage et formé à la sécurité des réseaux et à la cybersécurité. Lorsque vous appelez, c’est moi qui vous réponds.</p>
+        <p><a href="/a-propos/">À propos de moi</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="bloc" aria-labelledby="rubriques-titre">
     <div class="cadre">
       <h2 id="rubriques-titre">L’essentiel en un coup d’œil</h2>
@@ -61,6 +83,17 @@ const rubriques = [
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="bloc bloc--papier" aria-labelledby="zone-titre">
+    <div class="cadre duo duo--inverse">
+      <div>
+        <h2 id="zone-titre">Je me déplace jusqu’à 30&nbsp;km</h2>
+        <p>Autour de Villers-Bocage, du Pré-Bocage à Caen&nbsp;: on se rencontre en vrai, chez vous ou à l’atelier.</p>
+        <p><a href="/zones-intervention/">Toutes les communes où j’interviens</a></p>
+      </div>
+      <figure class="illustration"><CarteZone /></figure>
     </div>
   </section>
 

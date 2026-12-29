@@ -8,12 +8,14 @@ interface Props {
   largeur: number; // taille d'affichage maximale, en pixels
   hauteur: number; // la photo est recadrée à ce format
   classe?: string;
+  sizes?: string; // largeur d'affichage selon l'écran : le navigateur choisit alors la plus petite image suffisante
 }
-const { nom, alt, largeur, hauteur, classe = '' } = Astro.props;
+const { nom, alt, largeur, hauteur, classe = '', sizes } = Astro.props;
 const image = trouverPhoto(nom);
+const widths = sizes ? [480, 800, 1200, 1600].filter((l) => l < largeur).concat(largeur) : undefined;
 ---
 {image ? (
-  <Image src={image} alt={alt} width={largeur} height={hauteur} class={`photo ${classe}`} loading="lazy" decoding="async" />
+  <Image src={image} alt={alt} width={largeur} height={hauteur} widths={widths} sizes={sizes} class={`photo ${classe}`} loading="lazy" decoding="async" />
 ) : enDev ? (
   <div class={`photo photo--manquante ${classe}`}>
     <span>Photo à ajouter : <code>src/assets/photos/{nom}.jpg</code></span>

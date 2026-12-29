@@ -1,0 +1,37 @@
+---
+// Carte illustrée de la zone de déplacement (30 km autour de Villers-Bocage).
+// `grande` : image entière sur grand écran ; le détail, plus lisible, sur téléphone.
+import { getImage } from 'astro:assets';
+import detail from '../assets/photos/carte-30km-detail.jpg';
+import entiere from '../assets/photos/carte-30km.jpg';
+
+interface Props { grande?: boolean }
+const { grande = false } = Astro.props;
+
+const petite = await getImage({ src: detail, widths: [480, 760, 1020], format: 'webp' });
+const large = await getImage({ src: entiere, widths: [900, 1200, 1760], format: 'webp' });
+const alt =
+  'Carte illustrée sous une cloche en verre : la zone de 30 km autour de Villers-Bocage, avec Caen, Bayeux, Évrecy, Aunay-sur-Odon, Thury-Harcourt, Condé-sur-Noireau, Caumont-l’Éventé, Torigni-sur-Vire et Le Bény-Bocage.';
+---
+<picture>
+  {grande && (
+    <source
+      media="(min-width: 48rem)"
+      srcset={large.srcSet.attribute}
+      sizes="(min-width: 78rem) 72rem, 92vw"
+      width={entiere.width}
+      height={entiere.height}
+    />
+  )}
+  <img
+    class="photo"
+    src={petite.src}
+    srcset={petite.srcSet.attribute}
+    sizes={grande ? '92vw' : '(min-width: 78rem) 40rem, (min-width: 56rem) 52vw, 92vw'}
+    width={detail.width}
+    height={detail.height}
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+  />
+</picture>
