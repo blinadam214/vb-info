@@ -1243,6 +1243,16 @@ img.photo { object-fit: cover; }
 .galerie figure { margin: 0; }
 .galerie .photo { border: 1px solid var(--trait); }
 .galerie figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(--encre-douce); }
+.illustration { margin: 0; }
+.illustration .photo { border: 1px solid var(--trait); }
+.illustration figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--encre-douce); }
+.illustration--large { margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+.duo { display: grid; gap: 2rem 4rem; align-items: center; }
+.duo > * > :last-child { margin-bottom: 0; }
+@media (min-width: 56rem) {
+  .duo { grid-template-columns: 7fr 5fr; }
+  .duo--inverse { grid-template-columns: 5fr 7fr; }
+}
 /* Bandeau d'identité (parcelles du bocage) */
 .bandeau {
   padding-block: clamp(2.5rem, 6vw, 4.5rem) 0;
@@ -1379,6 +1389,8 @@ img.photo { object-fit: cover; }
   .cadastre--titre {
     width: 100%;
     height: 20rem;
+    /* le bandeau des pages intérieures est plus court : le plan ne déborde pas dessous */
+    max-height: 100%;
     opacity: 0.5;
   }
 }
