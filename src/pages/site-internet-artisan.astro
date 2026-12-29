@@ -12,32 +12,52 @@ const contenu = [
   { titre: 'Un numéro qui s’appelle d’un doigt', texte: 'Sur téléphone, on touche le numéro et ça sonne chez vous. Pas besoin de le recopier.' },
 ];
 
+const commerce = [
+  { titre: 'Vos horaires', texte: 'Les jours et heures d’ouverture, visibles tout de suite. C’est ce qu’on cherche avant de passer la porte.' },
+  { titre: 'Où vous trouver', texte: 'Votre adresse et comment venir jusqu’à vous, lisibles sur un téléphone.' },
+  { titre: 'Ce que vous vendez', texte: 'Vos produits et vos services, en photos et en quelques mots.' },
+];
+
 // Tableau « Les obligations à afficher » retiré à la demande d'Adam (sources officielles
 // non vérifiées directement). À réintroduire seulement après lecture des textes officiels.
 ---
 <Base
-  titre="Site internet pour artisans du bâtiment | VB Info"
-  description="Un site pour plombiers, électriciens, couvreurs et menuisiers du Calvados : vos chantiers, vos communes, un devis en ligne, un numéro qui s’appelle."
+  titre="Site internet artisans et commerçants, Villers-Bocage | VB Info"
+  description="Site internet pour artisans et commerçants de Villers-Bocage et du Calvados : vos chantiers ou vos produits, vos horaires, un devis en ligne, un numéro à toucher."
 >
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(serviceJsonLd(
-    'Site internet pour artisans du bâtiment',
-    'Création de site internet pour artisans du bâtiment',
+    'Site internet pour artisans et commerçants',
+    'Création de site internet pour artisans et commerçants',
     'https://vb-info.fr/site-internet-artisan/',
   ))} />
 
   <TitrePage
-    titre="Un site internet pour les artisans du bâtiment, pensé pour le chantier"
-    chapeau="Votre client veut trois choses avant d’appeler : voir votre travail, savoir si vous venez jusqu’à chez lui, et vous joindre sans chercher. Le site est construit autour de ça."
+    titre="Un site internet pour les artisans et commerçants de Villers-Bocage"
+    chapeau="Avant d’appeler ou de se déplacer, votre client veut voir ce que vous faites, savoir où vous êtes ou si vous venez chez lui, et vous joindre sans chercher. Le site est construit autour de ça."
   />
 
   <section class="bloc" aria-labelledby="contenu-site">
     <div class="cadre">
-      <h2 id="contenu-site">Ce que contient votre site</h2>
+      <h2 id="contenu-site">Artisans du bâtiment&nbsp;: ce que contient votre site</h2>
       <ul class="rubriques">
         {contenu.map((c) => (
           <li class="carte">
             <h3>{c.titre}</h3>
             <p set:html={c.texte} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc bloc--papier" id="commercants" aria-labelledby="contenu-commerce">
+    <div class="cadre">
+      <h2 id="contenu-commerce">Commerçants&nbsp;: ce que contient votre site</h2>
+      <ul class="rubriques">
+        {commerce.map((c) => (
+          <li class="carte">
+            <h3>{c.titre}</h3>
+            <p>{c.texte}</p>
           </li>
         ))}
       </ul>
@@ -63,7 +83,7 @@ const contenu = [
       <div class="intro-section">
         <h2 id="votre-part">Votre part du travail</h2>
         <p>
-          Quelques photos de chantiers prises au téléphone, un rendez-vous pour en parler, puis des validations quand je vous montre le site.
+          Quelques photos de vos chantiers ou de votre commerce prises au téléphone, un rendez-vous pour en parler, puis des validations quand je vous montre le site.
           Rien d’autre. Le reste, je m’en occupe&nbsp;: <a href="/methode/">voir le déroulement</a>.
         </p>
       </div>
@@ -73,14 +93,14 @@ const contenu = [
   <section class="bloc bloc--calme">
     <div class="cadre accueil-devis">
       <div>
-        <h2>Votre site d’artisan</h2>
+        <h2>Votre site d’artisan ou de commerçant</h2>
         <p>
           À partir de 350&nbsp;€ TTC pendant l’offre de lancement (<a href="/prestations/#tarifs">voir les tarifs</a>).
           Vous êtes du Pré-Bocage&nbsp;? <a href="/creation-site-internet/villers-bocage/">On se voit sur place</a>.
           Une question&nbsp;: <a href="/contact/">contactez-moi</a>.
         </p>
       </div>
-      <a class="bouton" href="/devis/">Demander un devis pour mon site d’artisan</a>
+      <a class="bouton" href="/devis/">Demander un devis pour mon site</a>
     </div>
   </section>
 </Base>
