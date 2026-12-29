@@ -33,7 +33,8 @@ const donnees = {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1d382b" />
     <link rel="canonical" href={url} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* Changer le numéro à chaque nouvelle icône : les navigateurs gardent longtemps l’ancienne en mémoire. */}
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="VB Info" />
     <meta property="og:locale" content="fr_FR" />

@@ -60,32 +60,33 @@ const exemples = [
         <div>
           <h3 class="sous-titre">Tarifs</h3>
           <div class="tableau">
-            <table class="tarifs">
-              <thead>
-                <tr>
-                  <th scope="col">Offre</th>
-                  <th scope="col">Tarif de lancement</th>
-                  <th scope="col">Prix normal</th>
-                  <th scope="col">Délai</th>
+            {/* Sur téléphone, le CSS empile les lignes : les rôles gardent le tableau lisible par les lecteurs d’écran. */}
+            <table class="tarifs" role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Offre</th>
+                  <th scope="col" role="columnheader">Pour les 5 premiers clients</th>
+                  <th scope="col" role="columnheader">Prix normal</th>
+                  <th scope="col" role="columnheader">Délai</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Site d’une page</th>
-                  <td class="prix">350&nbsp;€</td>
-                  <td class="normal">790&nbsp;€</td>
-                  <td>2 semaines</td>
+              <tbody role="rowgroup">
+                <tr role="row">
+                  <th scope="row" role="rowheader">Site d’une page</th>
+                  <td role="cell" class="prix" data-titre="5 premiers clients">350&nbsp;€</td>
+                  <td role="cell" class="normal" data-titre="Prix normal"><s>790&nbsp;€</s></td>
+                  <td role="cell" data-titre="Délai">2 semaines</td>
                 </tr>
-                <tr>
-                  <th scope="row">Site jusqu’à 5 pages</th>
-                  <td class="prix">690&nbsp;€</td>
-                  <td class="normal">1&nbsp;490&nbsp;€</td>
-                  <td>3 à 4 semaines</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader">Site jusqu’à 5 pages</th>
+                  <td role="cell" class="prix" data-titre="5 premiers clients">690&nbsp;€</td>
+                  <td role="cell" class="normal" data-titre="Prix normal"><s>1&nbsp;490&nbsp;€</s></td>
+                  <td role="cell" data-titre="Délai">3 à 4 semaines</td>
                 </tr>
-                <tr>
-                  <th scope="row">Hébergement, maintenance et sécurité</th>
-                  <td class="prix prix--mensuel" colspan="2">35&nbsp;€ par mois, dès la mise en ligne</td>
-                  <td>Immédiat</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader">Hébergement, maintenance et sécurité</th>
+                  <td role="cell" class="prix prix--mensuel" colspan="2" data-titre="Abonnement">35&nbsp;€ par mois, dès la mise en ligne</td>
+                  <td role="cell" data-titre="Délai">Immédiat</td>
                 </tr>
               </tbody>
             </table>
@@ -96,8 +97,8 @@ const exemples = [
         </div>
 
         <!-- Offre à retirer du site dès que les 5 premiers clients sont signés. -->
-        <aside class="lancement" aria-label="Conditions de l’offre de lancement">
-          <h3>Offre de lancement, réservée aux 5 premiers clients</h3>
+        <aside class="lancement" aria-label="Conditions de l’offre réservée aux 5 premiers clients">
+          <h3>Offre réservée aux 5 premiers clients</h3>
           <ul>
             <li>Vous fournissez vos textes et vos photos&nbsp;; je peux également les rédiger avec vous, en option.</li>
             <li>Un cycle de corrections est inclus&nbsp;; les suivants sont facturés à l’heure.</li>

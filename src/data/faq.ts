@@ -16,7 +16,7 @@ export const faq: QuestionFaq[] = [
   {
     question: 'Quel est le coût d’un site web\u00a0?',
     reponse:
-      'Pendant l’offre de lancement, 350\u00a0€ TTC pour un site d’une page et 690\u00a0€ TTC pour un site jusqu’à cinq pages, puis 35\u00a0€ TTC par mois pour l’hébergement, la maintenance et la sécurité. Le devis écrit confirme le prix définitif avant tout engagement de votre part.',
+      'Pour les 5 premiers clients, 350\u00a0€ TTC pour un site d’une page et 690\u00a0€ TTC pour un site jusqu’à cinq pages, puis 35\u00a0€ TTC par mois pour l’hébergement, la maintenance et la sécurité. Le devis écrit confirme le prix définitif avant tout engagement de votre part.',
     lien: { texte: 'Voir le détail des tarifs', href: '/prestations/#tarifs' },
   },
   {
