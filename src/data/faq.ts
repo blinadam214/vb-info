@@ -14,7 +14,7 @@ export interface QuestionFaq {
 
 export const faq: QuestionFaq[] = [
   {
-    question: 'Quel est le coût d’un site\u00a0?',
+    question: 'Quel est le coût d’un site web\u00a0?',
     reponse:
       'Pendant l’offre de lancement, 350\u00a0€ TTC pour un site d’une page et 690\u00a0€ TTC pour un site jusqu’à cinq pages, puis 35\u00a0€ TTC par mois pour l’hébergement, la maintenance et la sécurité. Le devis écrit confirme le prix définitif avant tout engagement de votre part.',
     lien: { texte: 'Voir le détail des tarifs', href: '/prestations/#tarifs' },
@@ -96,7 +96,7 @@ export const faqVillersBocage: QuestionFaq[] = [
       'Oui. Je suis installé à Villers-Bocage et je me déplace jusqu’à 30\u00a0km autour. Le premier rendez-vous est gratuit, par téléphone ou en visio. Si le projet vous intéresse, on voit la suite ensemble.',
   },
   {
-    question: 'Combien coûte un site à Villers-Bocage\u00a0?',
+    question: 'Combien coûte un site web à Villers-Bocage\u00a0?',
     reponse: trouver('Quel est le coût').reponse,
     lien: trouver('Quel est le coût').lien,
   },
