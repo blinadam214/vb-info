@@ -98,6 +98,22 @@ a {
   font: 700 1.6rem/1 var(--police-titre);
   letter-spacing: -0.025em;
   text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Code postal de Villers-Bocage : même taille, graisse et couleur que le nom */
+.logo__cp,
+.bandeau__cp {
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+/* Petits téléphones : logo, Menu et Devis restent sur une ligne */
+@media (max-width: 24.5rem) {
+  .entete__ligne { column-gap: 0.5rem; }
+  .logo { font-size: 1.5rem; }
+  .entete__ligne .menu__bouton,
+  .entete__ligne .entete__devis { padding-inline: 0.75rem; }
 }
 
 /* Parcelles décoratives dans la marge gauche de l'en-tête (grands écrans) */
@@ -1246,9 +1262,15 @@ img.photo { object-fit: cover; }
   }
 }
 
+.bandeau__texte {
+  container-type: inline-size;
+}
+
 .bandeau__nom {
   margin: 0;
   font: 700 clamp(3.5rem, 10vw, 7.5rem)/0.92 var(--police-titre);
+  /* « VB Info 14310 » tient sur une ligne : la taille suit la largeur de la colonne */
+  font-size: min(clamp(3.5rem, 10vw, 7.5rem), 15.2cqi);
   letter-spacing: -0.025em;
   color: var(--encre);
   max-width: none;
