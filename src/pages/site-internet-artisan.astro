@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import TitrePage from '../components/TitrePage.astro';
+import Photo from '../components/Photo.astro';
 import { serviceJsonLd } from '../data/service';
 
 const contenu = [
@@ -38,7 +39,22 @@ const commerce = [
 
   <section class="bloc" aria-labelledby="contenu-site">
     <div class="cadre">
-      <h2 id="contenu-site">Artisans du bâtiment&nbsp;: ce que contient votre site web</h2>
+      <div class="duo duo--inverse duo--intro">
+        <div>
+          <h2 id="contenu-site">Artisans du bâtiment&nbsp;: ce que contient votre site web</h2>
+          <p>L’essentiel pour qu’un client voie votre travail et vous appelle.</p>
+        </div>
+        <figure class="illustration">
+          <Photo
+            nom="telephone-bocage"
+            alt="Un téléphone dressé dans le bocage affiche un site : votre nom, votre métier, votre numéro, un bouton « Appeler » et vos réalisations."
+            largeur={1300}
+            hauteur={1075}
+            sizes="(min-width: 78rem) 40rem, (min-width: 56rem) 52vw, 92vw"
+            classe="photo--decoupe"
+          />
+        </figure>
+      </div>
       <ul class="rubriques">
         {contenu.map((c) => (
           <li class="carte">

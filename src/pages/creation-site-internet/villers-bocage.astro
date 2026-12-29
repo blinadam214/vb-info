@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import FichePratique from '../../components/FichePratique.astro';
 import Cadastre from '../../components/Cadastre.astro';
 import Faq from '../../components/Faq.astro';
+import Photo from '../../components/Photo.astro';
+import CarteZone from '../../components/CarteZone.astro';
 import { communes } from '../../data/communes';
 import { faqVillersBocage } from '../../data/faq';
 
@@ -60,9 +62,21 @@ const publics = [
 
   <section class="bloc" aria-labelledby="pour-qui">
     <div class="cadre">
-      <div class="intro-section">
-        <h2 id="pour-qui">Pour qui, ici</h2>
-        <p>Des entreprises du Pré-Bocage qui veulent un site simple, à jour, et quelqu’un à appeler quand il faut le modifier.</p>
+      <div class="duo duo--inverse duo--intro">
+        <div>
+          <h2 id="pour-qui">Pour qui, ici</h2>
+          <p>Des entreprises du Pré-Bocage qui veulent un site simple, à jour, et quelqu’un à appeler quand il faut le modifier.</p>
+        </div>
+        <figure class="illustration">
+          <Photo
+            nom="ordinateur-bocage"
+            alt="Un ordinateur portable géant posé dans le bocage affiche « Votre site, fait à Villers-Bocage »."
+            largeur={1540}
+            hauteur={906}
+            sizes="(min-width: 78rem) 40rem, (min-width: 56rem) 52vw, 92vw"
+            classe="photo--decoupe"
+          />
+        </figure>
       </div>
       <ul class="rubriques">
         {publics.map((p) => (
@@ -112,15 +126,16 @@ const publics = [
   </section>
 
   <section class="bloc" aria-labelledby="communes-autour">
-    <div class="cadre">
-      <div class="intro-section">
+    <div class="cadre duo">
+      <figure class="illustration"><CarteZone /></figure>
+      <div>
         <h2 id="communes-autour">Communes autour</h2>
         <p>Je travaille aussi avec les entreprises des communes voisines, jusqu’à Caen.</p>
+        <ul class="communes">
+          {autour.map((c) => <li>{c.nom}</li>)}
+        </ul>
+        <p class="note"><a href="/zones-intervention/">Toutes les communes où j’interviens</a></p>
       </div>
-      <ul class="communes">
-        {autour.map((c) => <li>{c.nom}</li>)}
-      </ul>
-      <p class="note"><a href="/zones-intervention/">Toutes les communes où j’interviens</a></p>
     </div>
   </section>
 

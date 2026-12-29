@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import TitrePage from '../../components/TitrePage.astro';
+import Photo from '../../components/Photo.astro';
 import { serviceJsonLd } from '../../data/service';
 import { problemes, limitesDepannage as lim } from '../../data/depannage.js';
 
@@ -40,20 +41,30 @@ const etapes = [
   />
 
   <section class="bloc bloc--papier" aria-labelledby="signes">
-    <div class="cadre rubrique">
+    <div class="cadre duo">
       <div>
         <h2 id="signes">Les signes qui doivent alerter</h2>
+        <ul class="verifs">
+          <li>Des pages ou des liens que vous n’avez pas créés.</li>
+          <li>Vos visiteurs sont redirigés vers un autre site.</li>
+          <li>Un message rouge dans le navigateur à l’ouverture de votre site.</li>
+          <li>Les e-mails envoyés depuis votre domaine arrivent dans les indésirables.</li>
+          <li>Le site est devenu très lent, du jour au lendemain.</li>
+        </ul>
         <p class="contact__action">
           <a class="bouton" href="tel:+33635121205">Appeler le 06&nbsp;35&nbsp;12&nbsp;12&nbsp;05</a>
         </p>
       </div>
-      <ul class="verifs">
-        <li>Des pages ou des liens que vous n’avez pas créés.</li>
-        <li>Vos visiteurs sont redirigés vers un autre site.</li>
-        <li>Un message rouge dans le navigateur à l’ouverture de votre site.</li>
-        <li>Les e-mails envoyés depuis votre domaine arrivent dans les indésirables.</li>
-        <li>Le site est devenu très lent, du jour au lendemain.</li>
-      </ul>
+      <figure class="illustration illustration--colonne">
+        <Photo
+          nom="pirate"
+          alt="Dans la nuit, un pirate encapuchonné derrière un ordinateur portable marqué d’un cadenas ouvert."
+          largeur={960}
+          hauteur={990}
+          sizes="(min-width: 36rem) 32rem, 92vw"
+          classe="photo--decoupe"
+        />
+      </figure>
     </div>
   </section>
 

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import TitrePage from '../../components/TitrePage.astro';
+import Photo from '../../components/Photo.astro';
 ---
 <Base
   titre="Déroulement d’un projet | VB Info"
@@ -11,6 +12,16 @@ import TitrePage from '../../components/TitrePage.astro';
   <section class="bloc bloc--fonce" id="methode">
     <div class="cadre">
       <h2>Déroulement d’un projet</h2>
+      <figure class="illustration illustration--large illustration--panorama">
+        <Photo
+          nom="carnet"
+          alt="Un carnet ouvert sur un bureau, avec la maquette d’un site dessinée au crayon et une liste d’étapes en partie cochées, à côté d’un ordinateur portable."
+          largeur={1920}
+          hauteur={900}
+          sizes="(min-width: 78rem) 72rem, (min-width: 40rem) 92vw, 150vw"
+        />
+        <figcaption>Image d’illustration.</figcaption>
+      </figure>
       <ol class="etapes">
         <li>
           <div>
