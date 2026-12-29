@@ -1,7 +1,8 @@
 // Worker de vb-info.fr : sert le site statique et reçoit les formulaires.
-// Seules les adresses d’envoi passent par ce code (voir run_worker_first dans wrangler.jsonc) :
-//   /devis/envoyer        demande de devis
-//   /site-pirate/envoyer  « Mon site a un problème »
+// Passent par ce code :
+//   /devis/envoyer        demande de devis            (voir run_worker_first dans wrangler.jsonc)
+//   /site-pirate/envoyer  « Mon site a un problème »  (idem)
+//   les adresses qui ne correspondent à aucun fichier du site
 //
 // Envoi : liaison EMAIL (wrangler.jsonc) depuis devis@vb-info.fr, vers le secret
 // DEVIS_DESTINATAIRE défini dans Cloudflare (Worker vb-info > Variables et secrets).
@@ -44,9 +45,19 @@ export default {
       if (request.method !== 'POST') return rediriger(url, formulaire.page);
       return traiter(request, env, url, formulaire);
     }
-    return env.ASSETS.fetch(request);
+    return sansMemoriserLesErreurs(await env.ASSETS.fetch(request));
   },
 };
+
+// public/_headers fait garder un an tout ce qui est sous /_astro/, même une erreur 404.
+// Or, pendant une mise en ligne, un fichier peut manquer quelques secondes : sans ceci,
+// le navigateur du visiteur garderait la page sans mise en forme.
+function sansMemoriserLesErreurs(reponse) {
+  if (reponse.status < 400) return reponse;
+  const copie = new Response(reponse.body, reponse);
+  copie.headers.set('Cache-Control', 'no-store');
+  return copie;
+}
 
 async function traiter(request, env, url, f) {
   // Formulaire envoyé depuis ce site uniquement.
